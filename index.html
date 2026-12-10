@@ -23,7 +23,7 @@ html{scroll-padding-top:env(safe-area-inset-top,0px)}
 *{box-sizing:border-box}
 body{margin:0;background:var(--bg);color:var(--ink);font:400 16px/1.5 "Noto Sans TC","PingFang TC","Microsoft JhengHei",system-ui,sans-serif}
 body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:var(--bg);z-index:10}
-main{max-width:560px;margin:0 auto;padding:0 22px 48px}
+main{max-width:560px;margin:0 auto;padding:0 22px calc(84px + env(safe-area-inset-bottom,0px))}
 a{color:var(--ink)}
 header{padding:28px 0 8px}
 .top2{display:flex;justify-content:space-between;align-items:flex-start;gap:14px}
@@ -83,9 +83,9 @@ h1{margin:0;font-size:28px;font-weight:300;letter-spacing:.12em;line-height:1.3}
 .std{font-size:12px;color:var(--sub)}
 .stay a,.btns a{border-radius:5px;flex:none;text-decoration:none;padding:5px 10px;border:1px solid var(--ink);color:var(--ink);font-size:12px;letter-spacing:.06em;text-align:center}
 .stay a:hover,.btns a:hover{color:var(--red);border-color:var(--red)}
-.seg{display:flex;gap:8px;margin:22px 0 4px}
-.seg button{border-radius:5px;flex:1;font:inherit;font-size:14px;letter-spacing:.1em;padding:7px;border:1px solid var(--line2);background:none;color:var(--ink);cursor:pointer}
-.seg button[aria-pressed=true]{background:var(--ink);border-color:var(--ink);color:var(--bg)}
+.seg{position:fixed;left:0;right:0;bottom:0;z-index:9;max-width:560px;margin:0 auto;display:flex;background:var(--bg);border-top:1px solid var(--line);padding-bottom:env(safe-area-inset-bottom,0px)}
+.seg button{flex:1;font:inherit;font-size:14px;letter-spacing:.14em;padding:14px 0 13px;border:0;border-top:2px solid transparent;margin-top:-1px;background:none;color:var(--sub);cursor:pointer}
+.seg button[aria-pressed=true]{color:var(--ink);border-top-color:var(--ink);font-weight:500}
 .days{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;display:flex;gap:20px;overflow-x:auto;padding:6px 0 0;background:var(--bg);border-bottom:1px solid var(--line);scrollbar-width:none}
 .day{flex:0 0 auto;font:inherit;border:0;border-bottom:1px solid transparent;margin-bottom:-1px;background:none;color:var(--sub);cursor:pointer;padding:8px 0 9px;text-align:center;line-height:1.25}
 .day b{display:block;font-size:15px;font-weight:400}.day small{font-size:11px}
@@ -111,6 +111,29 @@ h1{margin:0;font-size:28px;font-weight:300;letter-spacing:.12em;line-height:1.3}
 .btns{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
 .empty{color:var(--sub);padding:24px 0;text-align:center;font-size:13px}
 .wish{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:14px 0;border-bottom:1px solid var(--line);text-decoration:none;color:var(--ink);font-size:15px}
+.sum{margin-top:18px;padding:14px 16px;background:var(--card);display:flex;justify-content:space-between;align-items:baseline;gap:8px}
+.sum b{font-size:24px;font-weight:300;letter-spacing:.04em}.sum small{color:var(--sub);font-size:12px}
+.sec{margin:22px 0 8px;font-size:11px;letter-spacing:.14em;color:var(--sub)}
+.bl{display:flex;justify-content:space-between;gap:8px;padding:9px 0;border-top:1px solid var(--line);font-size:14px}
+.sec+.bl{border-top:1px solid var(--ink)}
+.bl .pos{color:var(--ink)}.bl .neg{color:var(--red)}.bl small{color:var(--sub);font-size:12px;display:block}
+.pay{display:flex;justify-content:space-between;gap:8px;padding:9px 0;border-top:1px solid var(--line);font-size:14px}
+.sec+.pay{border-top:1px solid var(--ink)}
+.exr{display:grid;grid-template-columns:1fr auto;gap:2px 10px;padding:12px 0;border-bottom:1px solid var(--line)}
+.exr .t{font-size:15px}.exr .a{font-size:15px;text-align:right}.exr small{color:var(--sub);font-size:12px}
+.exr .x{grid-column:1/3;justify-self:end}
+.lnk{font:inherit;font-size:12px;border:0;background:none;color:var(--sub);text-decoration:underline;cursor:pointer;padding:0}
+.btn{font:inherit;font-size:14px;letter-spacing:.1em;padding:8px 14px;border:1px solid var(--ink);background:var(--ink);color:var(--bg);border-radius:5px;cursor:pointer}
+.btn.g{background:none;color:var(--ink);border-color:var(--line2)}
+.btn:disabled{opacity:.5}
+.exf{margin-top:14px;padding:14px;background:var(--card);display:grid;gap:10px}
+.exf label{display:grid;gap:4px;font-size:12px;color:var(--sub);letter-spacing:.08em}
+.exf input,.exf select{font:inherit;font-size:16px;color:var(--ink);background:var(--paper);border:1px solid var(--line2);border-radius:5px;padding:8px 10px;width:100%}
+.exm{display:flex;flex-wrap:wrap;gap:8px}
+.exm label{display:flex;align-items:center;gap:6px;font-size:14px;color:var(--ink);letter-spacing:0;border:1px solid var(--line2);border-radius:5px;padding:5px 10px}
+.exm input{width:auto}
+.exb{display:flex;gap:8px;margin-top:4px}
+.note{font-size:13px;color:var(--sub);padding:14px 0;line-height:1.7}
 #fx{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:8}
 #sky{position:fixed;inset:0;pointer-events:none;z-index:7;opacity:0;transition:opacity 1.2s ease}
 #sky::after{content:"";position:absolute;inset:0;opacity:0}
@@ -168,10 +191,10 @@ h1{margin:0;font-size:28px;font-weight:300;letter-spacing:.12em;line-height:1.3}
   <div class="loc"><button id="locBtn" type="button">使用目前位置</button><span id="locMsg" aria-live="polite"></span></div>
   <section class="fl" id="fl" aria-label="航班"></section>
   <section class="fl" id="stay" aria-label="住宿"></section>
-  <div class="seg"><button id="tabTrip" aria-pressed="true">行程</button><button id="tabWish" aria-pressed="false">想去清單</button></div>
+  <div class="seg"><button id="tabTrip" aria-pressed="true">行程</button><button id="tabWish" aria-pressed="false">想去清單</button><button id="tabExp" aria-pressed="false">分帳</button></div>
 </header>
 <div id="view"></div>
-<footer style="margin-top:28px;font-size:10px;letter-spacing:.1em;color:var(--sub);text-align:center">版本 r7　12/10 12:10</footer>
+<footer style="margin-top:28px;font-size:10px;letter-spacing:.1em;color:var(--sub);text-align:center">版本 r11　12/10 14:40</footer>
 </main>
 <script>
 // ===== 資料：每筆 = [日期, 時間, 標題, 分類, 地址或地圖連結, 備註, 狀態, 參考連結(選填)] =====
@@ -241,7 +264,8 @@ function init(){
 function render(){
   $("tabTrip").setAttribute("aria-pressed", tab === "trip");
   $("tabWish").setAttribute("aria-pressed", tab === "wish");
-  $("view").innerHTML = tab === "trip" ? tripHTML() : wishHTML();
+  $("tabExp").setAttribute("aria-pressed", tab === "exp");
+  $("view").innerHTML = tab === "trip" ? tripHTML() : tab === "wish" ? wishHTML() : expHTML();
   const nav = document.querySelector(".days"), b = nav && nav.children[cur];
   if (b) nav.scrollLeft = b.offsetLeft - nav.clientWidth / 2 + b.offsetWidth / 2;
 }
@@ -287,6 +311,7 @@ $("view").addEventListener("click", e => {
 $("view").addEventListener("keydown", e => { if (e.key === "Enter" && e.target.classList.contains("card")) e.target.click(); });
 $("tabTrip").onclick = () => { tab = "trip"; render(); };
 $("tabWish").onclick = () => { tab = "wish"; render(); };
+$("tabExp").onclick = () => { tab = "exp"; render(); loadExp(); loadRate(); };
 
 // ===== 翻牌倒數 =====
 const REDUCE = matchMedia("(prefers-reduced-motion: reduce)").matches;
@@ -518,6 +543,103 @@ $("locBtn").addEventListener("click", async () => {
 locUI();
 $("wx").addEventListener("click", () => { prev = (prev + 1) % PREV.length; showWX(); });
 $("wx").addEventListener("keydown", e => { if (e.key === "Enter") e.target.click(); });
+
+// ===== 分帳（資料存在你的 Google 試算表，透過 Apps Script 讀寫）=====
+const EXP_URL = "https://script.google.com/macros/s/AKfycbyJkIhQjmlEttaurdVsjZe9d8wp3TZ4Vh_s-haYsCbQ8thw7xLGgxaTKrYbb95sDWJ4/exec";   // ← 部署 Apps Script 後，把「網頁應用程式網址」貼在這裡
+const MEMBERS = ["Sung", "Lily"];   // ← 改成實際成員名字
+const EXCATS = ["餐飲", "交通", "購物", "住宿", "門票", "其他"];
+let EXP = [], expErr = "", expForm = false, expBusy = false;
+const lsGet = k => { try { return localStorage.getItem(k) || ""; } catch (e) { return ""; } };
+const lsSet = (k, v) => { try { localStorage.setItem(k, v); } catch (e) {} };
+let RATE = 0.21, RATE_NOTE = "預設匯率";   // 1 日圓 ≈ 幾台幣；連得上網時會自動換成當天匯率，連不上就用這個預設值
+try { const c = JSON.parse(lsGet("fx") || "null"); if (c && c.r > 0) { RATE = c.r; RATE_NOTE = c.note; } } catch (e) {}
+async function loadRate(){
+  try {
+    const c = JSON.parse(lsGet("fx") || "null");
+    if (c && c.r > 0 && Date.now() - c.at < 6 * 36e5) return;   // 6 小時內不重抓
+    const j = await (await fetch("https://open.er-api.com/v6/latest/JPY")).json();
+    if (j.result !== "success" || !(j.rates && j.rates.TWD > 0)) return;
+    const d = new Date(j.time_last_update_unix * 1000);
+    RATE = j.rates.TWD; RATE_NOTE = `${d.getMonth() + 1}/${d.getDate()} 匯率`;
+    lsSet("fx", JSON.stringify({r: RATE, note: RATE_NOTE, at: Date.now()}));
+    if (tab === "exp" && !expForm) render();
+  } catch (e) {}
+}
+const yen = n => "¥" + Math.round(n).toLocaleString("en-US");
+const twd = n => "NT$" + Math.round(n * RATE).toLocaleString("en-US");
+async function expCall(method, body){
+  const url = method === "GET" ? EXP_URL + "?key=" + encodeURIComponent(lsGet("exkey")) : EXP_URL;
+  const r = await fetch(url, method === "GET" ? {} : {method: "POST", headers: {"Content-Type": "text/plain;charset=utf-8"}, body: JSON.stringify(Object.assign({key: lsGet("exkey")}, body))});
+  return r.json();
+}
+async function loadExp(){
+  if (!EXP_URL) return;
+  try { const j = await expCall("GET"); if (j.error){ expErr = j.error; EXP = []; } else { expErr = ""; EXP = (j.rows || []).filter(r => r.status !== "deleted"); } }
+  catch (e) { expErr = "無法連線，請檢查網路"; }
+  if (tab === "exp" && !expForm) render();
+}
+function expCalc(){
+  const names = [...new Set([...MEMBERS, ...EXP.flatMap(r => [r.payer, ...r.people])])];
+  const paid = {}, share = {}; names.forEach(n => { paid[n] = 0; share[n] = 0; });
+  let total = 0;
+  EXP.forEach(r => { total += r.amount; paid[r.payer] += r.amount; r.people.forEach(p => share[p] += r.amount / r.people.length); });
+  const bal = {}; names.forEach(n => bal[n] = paid[n] - share[n]);
+  const cr = [], db = [];
+  names.forEach(n => { const v = Math.round(bal[n]); if (v > 0) cr.push([n, v]); else if (v < 0) db.push([n, -v]); });
+  cr.sort((a, b) => b[1] - a[1]); db.sort((a, b) => b[1] - a[1]);
+  const pays = []; let i = 0, j = 0;
+  while (i < db.length && j < cr.length){ const t = Math.min(db[i][1], cr[j][1]); pays.push({from: db[i][0], to: cr[j][0], amt: t}); db[i][1] -= t; cr[j][1] -= t; if (!db[i][1]) i++; if (!cr[j][1]) j++; }
+  return {names, paid, share, bal, total, pays};
+}
+function expHTML(){
+  if (!EXP_URL) return `<div class="note">分帳功能還沒連上試算表。<br>部署好 Apps Script 後，把網址貼進程式裡的 <b>EXP_URL</b> 就會啟用。</div>`;
+  if (!lsGet("exkey") || expErr === "密碼錯誤") return `<div class="exf"><label>通關密碼（向 Sung 詢問）<input id="exK" type="password" autocomplete="off"></label>${expErr ? `<div class="note" style="padding:0;color:var(--red)">${esc(expErr)}</div>` : ""}<div class="exb"><button class="btn" data-act="exkey">進入分帳</button></div></div>`;
+  if (expErr) return `<div class="note">${esc(expErr)}　<button class="lnk" data-act="exreload">重試</button></div>`;
+  const c = expCalc(), me = lsGet("exme");
+  const names = c.names;
+  const opts = a => a.map(x => `<option value="${esc(x)}"${x === me ? " selected" : ""}>${esc(x)}</option>`).join("");
+  const form = expForm ? `<div class="exf">
+    <label>項目<input id="exI" maxlength="60" placeholder="例如：午餐拉麵"></label>
+    <label>金額（日圓）<input id="exA" type="number" inputmode="numeric" min="1" placeholder="0"></label>
+    <label>誰付的<select id="exP">${opts(names)}</select></label>
+    <div><div class="sec" style="margin:0 0 6px">分攤的人</div><div class="exm">${names.map(n => `<label><input type="checkbox" name="exw" value="${esc(n)}" checked>${esc(n)}</label>`).join("")}</div></div>
+    <label>分類<select id="exC">${EXCATS.map(x => `<option>${x}</option>`).join("")}</select></label>
+    <div class="exb"><button class="btn" data-act="exsave"${expBusy ? " disabled" : ""}>${expBusy ? "送出中…" : "儲存"}</button><button class="btn g" data-act="excancel">取消</button></div><div id="exMsg" class="note" style="padding:0;color:var(--red)"></div></div>`
+    : `<div class="exb" style="margin-top:14px"><button class="btn" data-act="exnew">新增支出</button></div>`;
+  const list = EXP.slice().sort((a, b) => b.ts.localeCompare(a.ts)).map(r => {
+    const d = new Date(r.ts), t = isNaN(d) ? "" : `${d.getMonth() + 1}/${d.getDate()} ${String(d.getHours()).padStart(2, "0")}:${String(d.getMinutes()).padStart(2, "0")}`;
+    return `<div class="exr"><div class="t">${esc(r.item)}</div><div class="a">${yen(r.amount)}</div>
+      <small>${esc(r.payer)} 付　${esc(r.cat || "")}　${t}<br>分攤：${r.people.length === names.length ? "全部" : esc(r.people.join("、"))}</small><small style="text-align:right">約 ${twd(r.amount)}</small>
+      <button class="lnk x" data-act="exdel" data-id="${esc(r.id)}">刪除</button></div>`;
+  }).join("");
+  return `<div class="sum"><div><small>總支出</small><br><b>${yen(c.total)}</b></div><small style="text-align:right">約 ${twd(c.total)}<br>1 日圓 ≈ ${RATE.toFixed(4)} 台幣<br>${esc(RATE_NOTE)}</small></div>
+    ${form}
+    <div class="sec">結算建議</div>${c.pays.length ? c.pays.map(p => `<div class="pay"><span>${esc(p.from)} → ${esc(p.to)}</span><span>${yen(p.amt)}（約 ${twd(p.amt)}）</span></div>`).join("") : `<div class="note" style="padding:6px 0">目前沒有需要轉帳的款項</div>`}
+    <div class="sec">每人收支</div>${names.map(n => `<div class="bl"><span>${esc(n)}<small>付 ${yen(c.paid[n])}　應分攤 ${yen(c.share[n])}</small></span><span class="${c.bal[n] >= 0 ? "pos" : "neg"}">${c.bal[n] >= 0 ? "+" : "−"}${yen(Math.abs(c.bal[n]))}</span></div>`).join("")}
+    <div class="sec">支出紀錄（${EXP.length} 筆）</div>${list || `<div class="note" style="padding:6px 0">還沒有紀錄</div>`}`;
+}
+$("view").addEventListener("click", async e => {
+  const b = e.target.closest("[data-act]"); if (!b) return;
+  const a = b.dataset.act;
+  if (a === "exkey"){ const v = $("exK").value.trim(); if (!v) return; lsSet("exkey", v); expErr = ""; render(); loadExp(); }
+  else if (a === "exreload"){ expErr = ""; loadExp(); }
+  else if (a === "exnew"){ expForm = true; render(); }
+  else if (a === "excancel"){ expForm = false; render(); }
+  else if (a === "exsave"){
+    const item = $("exI").value.trim(), amount = Math.round(+$("exA").value), payer = $("exP").value, cat = $("exC").value;
+    const people = [...document.querySelectorAll('input[name="exw"]:checked')].map(x => x.value), M = $("exMsg");
+    if (!item){ M.textContent = "請填項目"; return; }
+    if (!(amount > 0)){ M.textContent = "金額要大於 0"; return; }
+    if (!people.length){ M.textContent = "至少選一個分攤的人"; return; }
+    expBusy = true; b.disabled = true; b.textContent = "送出中…";
+    try { const j = await expCall("POST", {action: "add", item, amount, payer, cat, people}); if (j.error) throw new Error(j.error); lsSet("exme", payer); expForm = false; expBusy = false; await loadExp(); render(); }
+    catch (err) { expBusy = false; b.disabled = false; b.textContent = "儲存"; M.textContent = "儲存失敗：" + (err.message || "請稍後再試"); }
+  }
+  else if (a === "exdel"){
+    if (!confirm("確定要刪除這筆支出嗎？")) return;
+    try { const j = await expCall("POST", {action: "delete", id: b.dataset.id}); if (j.error) throw new Error(j.error); await loadExp(); render(); } catch (err) { alert("刪除失敗：" + (err.message || "請稍後再試")); }
+  }
+});
 
 // ===== 從試算表 CSV 讀取（SHEET_CSV 有填才執行）=====
 function parseCSV(t){
