@@ -5,6 +5,13 @@
 <title>2027 東京行程</title>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@300;400;500&display=swap">
 <meta name="claude:search" content="手機優先的旅程行程表，日期分頁加時間軸，點行程展開地址、備註與 Google 地圖連結。內容為 2027 年 1 月東京與湯澤滑雪行程，另有想去清單。類似旅遊行程 app。">
+<link rel="manifest" href="manifest.json">
+<link rel="icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="icon-192.png">
+<meta name="theme-color" content="#EDE6DA" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#2B251E" media="(prefers-color-scheme: dark)">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="東京行程">
 <meta name="color-scheme" content="light dark">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <style>
@@ -52,7 +59,7 @@ h1{margin:0;font-size:28px;font-weight:300;letter-spacing:.12em;line-height:1.3}
 .wxt{font-size:14px;letter-spacing:.04em}
 .wxs{font-size:12px;color:var(--sub)}
 .loc{display:flex;align-items:center;gap:8px;margin-top:8px;font-size:12px;color:var(--sub)}
-.loc button{font:inherit;flex:none;border:1px solid var(--line2);background:none;color:var(--ink);border-radius:0;padding:3px 10px;cursor:pointer;letter-spacing:.06em}
+.loc button{font:inherit;flex:none;border:1px solid var(--line2);background:none;color:var(--ink);border-radius:5px;padding:3px 10px;cursor:pointer;letter-spacing:.06em}
 .flh{font-size:11px;letter-spacing:.14em;color:var(--sub);margin-bottom:8px}
 .fl{margin-top:22px}
 .tk{display:flex;min-height:96px;background:var(--paper);border:1px solid var(--line);margin-bottom:10px}
@@ -69,15 +76,15 @@ h1{margin:0;font-size:28px;font-weight:300;letter-spacing:.12em;line-height:1.3}
 .tks::after{bottom:-7px;clip-path:inset(0 0 50% 0)}
 .tks .d{font-size:10px;letter-spacing:.1em;color:var(--sub)}
 .tks .dn{font-size:20px;font-weight:300;line-height:1}
-.tks .dir{font-size:10px;letter-spacing:.1em;color:var(--red);border:1px solid var(--red);padding:0 5px}
+.tks .dir{border-radius:3px;font-size:10px;letter-spacing:.1em;color:var(--red);border:1px solid var(--red);padding:0 5px}
 .stay{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:10px 0;border-top:1px solid var(--line)}
 .flh+.stay{border-top:1px solid var(--ink)}
 .stn{font-size:15px}
 .std{font-size:12px;color:var(--sub)}
-.stay a,.btns a{flex:none;text-decoration:none;padding:5px 10px;border:1px solid var(--ink);color:var(--ink);font-size:12px;letter-spacing:.06em;text-align:center}
+.stay a,.btns a{border-radius:5px;flex:none;text-decoration:none;padding:5px 10px;border:1px solid var(--ink);color:var(--ink);font-size:12px;letter-spacing:.06em;text-align:center}
 .stay a:hover,.btns a:hover{color:var(--red);border-color:var(--red)}
 .seg{display:flex;gap:8px;margin:22px 0 4px}
-.seg button{flex:1;font:inherit;font-size:14px;letter-spacing:.1em;padding:7px;border:1px solid var(--line2);background:none;color:var(--ink);cursor:pointer}
+.seg button{border-radius:5px;flex:1;font:inherit;font-size:14px;letter-spacing:.1em;padding:7px;border:1px solid var(--line2);background:none;color:var(--ink);cursor:pointer}
 .seg button[aria-pressed=true]{background:var(--ink);border-color:var(--ink);color:var(--bg)}
 .days{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;display:flex;gap:20px;overflow-x:auto;padding:6px 0 0;background:var(--bg);border-bottom:1px solid var(--line);scrollbar-width:none}
 .day{flex:0 0 auto;font:inherit;border:0;border-bottom:1px solid transparent;margin-bottom:-1px;background:none;color:var(--sub);cursor:pointer;padding:8px 0 9px;text-align:center;line-height:1.25}
@@ -95,8 +102,8 @@ h1{margin:0;font-size:28px;font-weight:300;letter-spacing:.12em;line-height:1.3}
 .card{min-width:0;cursor:pointer}
 .top{display:flex;align-items:baseline;gap:8px;justify-content:space-between}
 .title{font-size:15px}
-.tag{flex:none;font-size:11px;color:var(--sub);border:1px solid var(--line2);padding:0 6px;letter-spacing:.06em}
-.st{font-size:11px;margin-left:8px;padding:0 6px;border:1px solid var(--red);color:var(--red);letter-spacing:.06em;white-space:nowrap}
+.tag{border-radius:3px;flex:none;font-size:11px;color:var(--sub);border:1px solid var(--line2);padding:0 6px;letter-spacing:.06em}
+.st{border-radius:3px;font-size:11px;margin-left:8px;padding:0 6px;border:1px solid var(--red);color:var(--red);letter-spacing:.06em;white-space:nowrap}
 .detail{display:none;margin-top:12px;padding:12px 14px;background:var(--card);font-size:13px;color:var(--ink)}
 .card.open .detail{display:block}
 .detail p{margin:0 0 6px;display:flex;gap:10px}
@@ -164,7 +171,7 @@ h1{margin:0;font-size:28px;font-weight:300;letter-spacing:.12em;line-height:1.3}
   <div class="seg"><button id="tabTrip" aria-pressed="true">行程</button><button id="tabWish" aria-pressed="false">想去清單</button></div>
 </header>
 <div id="view"></div>
-<footer style="margin-top:28px;font-size:10px;letter-spacing:.1em;color:var(--sub);text-align:center">版本 r5　12/10 12:00</footer>
+<footer style="margin-top:28px;font-size:10px;letter-spacing:.1em;color:var(--sub);text-align:center">版本 r7　12/10 12:10</footer>
 </main>
 <script>
 // ===== 資料：每筆 = [日期, 時間, 標題, 分類, 地址或地圖連結, 備註, 狀態, 參考連結(選填)] =====
