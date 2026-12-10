@@ -81,6 +81,9 @@ h1{margin:0;font-size:28px;font-weight:300;letter-spacing:.12em;line-height:1.3}
 .flh+.stay{border-top:1px solid var(--ink)}
 .stn{font-size:15px}
 .std{font-size:12px;color:var(--sub)}
+#stay:not(:empty){padding-bottom:22px;border-bottom:1px solid var(--ink)}
+#view{padding-top:6px}
+body:not([data-tab="trip"]) #fl,body:not([data-tab="trip"]) #stay{display:none}
 .stay a,.btns a{border-radius:5px;flex:none;text-decoration:none;padding:5px 10px;border:1px solid var(--ink);color:var(--ink);font-size:12px;letter-spacing:.06em;text-align:center}
 .stay a:hover,.btns a:hover{color:var(--red);border-color:var(--red)}
 .seg{position:fixed;left:0;right:0;bottom:0;z-index:9;max-width:560px;margin:0 auto;display:flex;background:var(--bg);border-top:1px solid var(--line);padding-bottom:env(safe-area-inset-bottom,0px)}
@@ -134,6 +137,18 @@ h1{margin:0;font-size:28px;font-weight:300;letter-spacing:.12em;line-height:1.3}
 .exm input{width:auto}
 .exb{display:flex;gap:8px;margin-top:4px}
 .note{font-size:13px;color:var(--sub);padding:14px 0;line-height:1.7}
+.wnote{font-size:12px;color:var(--sub);line-height:1.7;padding:14px 0 4px}
+.wrow{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:14px 0;border-bottom:1px solid var(--line);cursor:pointer}
+.wrow .n{font-size:15px;word-break:break-all}.wrow small{display:block;color:var(--sub);font-size:12px}
+.wrow .go{flex:none;color:var(--sub);font-size:18px}
+#viewer{position:fixed;inset:0;z-index:30;background:#fff;color:#1d1b19;display:flex;flex-direction:column;padding-top:env(safe-area-inset-top,0px)}
+#viewer[hidden]{display:none}
+#viewer .bar{display:flex;justify-content:space-between;align-items:center;padding:12px 16px;border-bottom:1px solid #e4e0d8}
+#viewer .bar button{font:inherit;font-size:14px;letter-spacing:.08em;border:1px solid #bbb3a4;background:none;color:#1d1b19;border-radius:5px;padding:6px 12px;cursor:pointer}
+#viewer .bar .r{display:flex;gap:8px}
+#viewer .body{flex:1;min-height:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;padding:12px;overflow:auto}
+#viewer img{max-width:100%;max-height:100%;object-fit:contain}
+#viewer .ttl{font-size:15px;letter-spacing:.06em;text-align:center;padding-bottom:max(12px,env(safe-area-inset-bottom,0px))}
 #fx{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:8}
 #sky{position:fixed;inset:0;pointer-events:none;z-index:7;opacity:0;transition:opacity 1.2s ease}
 #sky::after{content:"";position:absolute;inset:0;opacity:0}
@@ -191,10 +206,11 @@ h1{margin:0;font-size:28px;font-weight:300;letter-spacing:.12em;line-height:1.3}
   <div class="loc"><button id="locBtn" type="button">使用目前位置</button><span id="locMsg" aria-live="polite"></span></div>
   <section class="fl" id="fl" aria-label="航班"></section>
   <section class="fl" id="stay" aria-label="住宿"></section>
-  <div class="seg"><button id="tabTrip" aria-pressed="true">行程</button><button id="tabWish" aria-pressed="false">想去清單</button><button id="tabExp" aria-pressed="false">分帳</button></div>
+  <div class="seg"><button id="tabTrip" aria-pressed="true">行程</button><button id="tabWal" aria-pressed="false">隨身包</button><button id="tabWish" aria-pressed="false">想去清單</button><button id="tabExp" aria-pressed="false">分帳</button></div>
 </header>
 <div id="view"></div>
-<footer style="margin-top:28px;font-size:10px;letter-spacing:.1em;color:var(--sub);text-align:center">版本 r11　12/10 14:40</footer>
+<div id="viewer" hidden><div class="bar"><button id="vClose">關閉</button><div class="r"><button id="vName">改名</button><button id="vDel">刪除</button></div></div><div class="body" id="vBody"></div><div class="ttl" id="vTtl"></div></div>
+<footer style="margin-top:28px;font-size:10px;letter-spacing:.1em;color:var(--sub);text-align:center">版本 r13　12/10 15:50</footer>
 </main>
 <script>
 // ===== 資料：每筆 = [日期, 時間, 標題, 分類, 地址或地圖連結, 備註, 狀態, 參考連結(選填)] =====
@@ -265,7 +281,9 @@ function render(){
   $("tabTrip").setAttribute("aria-pressed", tab === "trip");
   $("tabWish").setAttribute("aria-pressed", tab === "wish");
   $("tabExp").setAttribute("aria-pressed", tab === "exp");
-  $("view").innerHTML = tab === "trip" ? tripHTML() : tab === "wish" ? wishHTML() : expHTML();
+  $("tabWal").setAttribute("aria-pressed", tab === "wal");
+  document.body.dataset.tab = tab;
+  $("view").innerHTML = tab === "trip" ? tripHTML() : tab === "wish" ? wishHTML() : tab === "wal" ? walHTML() : expHTML();
   const nav = document.querySelector(".days"), b = nav && nav.children[cur];
   if (b) nav.scrollLeft = b.offsetLeft - nav.clientWidth / 2 + b.offsetWidth / 2;
 }
@@ -310,8 +328,10 @@ $("view").addEventListener("click", e => {
 });
 $("view").addEventListener("keydown", e => { if (e.key === "Enter" && e.target.classList.contains("card")) e.target.click(); });
 $("tabTrip").onclick = () => { tab = "trip"; render(); };
-$("tabWish").onclick = () => { tab = "wish"; render(); };
-$("tabExp").onclick = () => { tab = "exp"; render(); loadExp(); loadRate(); };
+$("tabWish").onclick = () => { tab = "wish"; render(); toView(); };
+const toView = () => $("view").scrollIntoView({block: "start"});
+$("tabWal").onclick = () => { tab = "wal"; render(); toView(); walLoad(); };
+$("tabExp").onclick = () => { tab = "exp"; render(); toView(); loadExp(); loadRate(); };
 
 // ===== 翻牌倒數 =====
 const REDUCE = matchMedia("(prefers-reduced-motion: reduce)").matches;
@@ -640,6 +660,58 @@ $("view").addEventListener("click", async e => {
     try { const j = await expCall("POST", {action: "delete", id: b.dataset.id}); if (j.error) throw new Error(j.error); await loadExp(); render(); } catch (err) { alert("刪除失敗：" + (err.message || "請稍後再試")); }
   }
 });
+
+// ===== 隨身包：票券 QR Code 圖片／PDF，只存在這支手機的瀏覽器裡（IndexedDB），不會上傳 =====
+let WAL = [], walErr = "", walCur = null, walUrl = "", wakeLk = null;
+const walDB = () => new Promise((res, rej) => { const r = indexedDB.open("tripwallet", 1); r.onupgradeneeded = () => r.result.createObjectStore("items", {keyPath: "id"}); r.onsuccess = () => res(r.result); r.onerror = () => rej(r.error); });
+const walReq = (mode, fn) => walDB().then(db => new Promise((res, rej) => { const q = fn(db.transaction("items", mode).objectStore("items")); q.onsuccess = () => res(q.result); q.onerror = () => rej(q.error); }));
+async function walLoad(){
+  try { WAL = (await walReq("readonly", st => st.getAll())).sort((a, b) => b.ts - a.ts); walErr = ""; }
+  catch (e) { walErr = "這個瀏覽器無法儲存票券（可能是無痕模式）"; }
+  if (tab === "wal") render();
+}
+async function walShrink(f){   // 太大的截圖縮小，QR Code 仍清楚
+  if (!f.type.startsWith("image/") || f.size < 1.5e6) return f;
+  try {
+    const bm = await createImageBitmap(f), k = Math.min(1, 1800 / Math.max(bm.width, bm.height));
+    const c = document.createElement("canvas"); c.width = Math.round(bm.width * k); c.height = Math.round(bm.height * k);
+    const g = c.getContext("2d"); g.fillStyle = "#fff"; g.fillRect(0, 0, c.width, c.height); g.drawImage(bm, 0, 0, c.width, c.height);
+    const b = await new Promise(r => c.toBlob(r, "image/jpeg", 0.92)); return b && b.size < f.size ? b : f;
+  } catch (e) { return f; }
+}
+async function walImport(files){
+  try { if (navigator.storage && navigator.storage.persist) navigator.storage.persist(); } catch (e) {}
+  let n = 0;
+  for (const f of files){
+    if (!(f.type.startsWith("image/") || f.type === "application/pdf")) continue;
+    const blob = await walShrink(f);
+    await walReq("readwrite", st => st.put({id: Date.now().toString(36) + Math.random().toString(36).slice(2, 6), name: (f.name || "票券").replace(/\.[^.]+$/, ""), kind: f.type === "application/pdf" ? "pdf" : "img", blob, ts: Date.now() + n++}));
+  }
+  await walLoad();
+}
+function walHTML(){
+  const ls = WAL.map(w => { const d = new Date(w.ts); return `<div class="wrow" data-act="walopen" data-id="${esc(w.id)}"><div><span class="n">${esc(w.name)}</span><small>${w.kind === "pdf" ? "PDF" : "圖片"}　${d.getMonth() + 1}/${d.getDate()} 匯入</small></div><span class="go">›</span></div>`; }).join("");
+  return `<div class="exb" style="margin-top:18px"><button class="btn" data-act="walpick">匯入票券</button></div><input id="walF" type="file" accept="image/*,application/pdf" multiple hidden>
+    ${walErr ? `<div class="note" style="color:var(--red)">${esc(walErr)}</div>` : ""}
+    <div class="wnote">匯入 QR Code 截圖、票券圖片或 PDF。票券只存在這支手機裡，不會上傳，也不會讓旅伴看到；清除瀏覽器資料會一併消失，建議先把這個網頁加到主畫面再匯入。</div>
+    <div class="sec">我的票券（${WAL.length}）</div>${ls || `<div class="note" style="padding:6px 0">還沒有票券，按「匯入票券」選取截圖或檔案</div>`}`;
+}
+async function walOpen(id){
+  const w = WAL.find(x => x.id === id); if (!w) return; walCur = w;
+  if (walUrl) URL.revokeObjectURL(walUrl);
+  walUrl = URL.createObjectURL(w.blob);
+  $("vBody").innerHTML = w.kind === "pdf" ? `<div style="text-align:center;line-height:2">這是 PDF 票券<br><button class="btn" id="vPdf">開啟 PDF</button></div>` : `<img alt="${esc(w.name)}" src="${walUrl}">`;
+  $("vTtl").textContent = w.name; $("viewer").hidden = false;
+  const pb = $("vPdf"); if (pb) pb.onclick = () => window.open(walUrl, "_blank");
+  try { wakeLk = await navigator.wakeLock.request("screen"); } catch (e) {}   // 看票券時螢幕不會自動變暗關閉
+}
+function walClose(){ $("viewer").hidden = true; walCur = null; try { wakeLk && wakeLk.release(); } catch (e) {} wakeLk = null; if (walUrl) { URL.revokeObjectURL(walUrl); walUrl = ""; } }
+$("vClose").onclick = walClose;
+$("vName").onclick = async () => { if (!walCur) return; const v = prompt("票券名稱", walCur.name); if (v === null || !v.trim()) return; walCur.name = v.trim().slice(0, 40); await walReq("readwrite", st => st.put(walCur)); $("vTtl").textContent = walCur.name; walLoad(); };
+$("vDel").onclick = async () => { if (!walCur || !confirm("確定要刪除這張票券嗎？刪除後無法復原。")) return; const id = walCur.id; walClose(); await walReq("readwrite", st => st.delete(id)); walLoad(); };
+$("view").addEventListener("click", e => { const b = e.target.closest("[data-act]"); if (!b) return; if (b.dataset.act === "walpick") $("walF").click(); else if (b.dataset.act === "walopen") walOpen(b.dataset.id); });
+$("view").addEventListener("change", async e => { if (e.target.id === "walF" && e.target.files.length){ await walImport([...e.target.files]); } });
+document.addEventListener("visibilitychange", () => { if (!document.hidden && walCur && !wakeLk) navigator.wakeLock && navigator.wakeLock.request("screen").then(l => wakeLk = l).catch(() => {}); });
 
 // ===== 從試算表 CSV 讀取（SHEET_CSV 有填才執行）=====
 function parseCSV(t){
