@@ -3,88 +3,107 @@
 <head>
 <meta charset="utf-8">
 <title>2027 東京行程</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@300;400;500&display=swap">
 <meta name="claude:search" content="手機優先的旅程行程表，日期分頁加時間軸，點行程展開地址、備註與 Google 地圖連結。內容為 2027 年 1 月東京與湯澤滑雪行程，另有想去清單。類似旅遊行程 app。">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <style>
-:root{--bg:#eef3f8;--card:#fff;--ink:#1b2a41;--sub:#5f6f86;--line:#cdd8e6;--acc:#2f6f9f;--accsoft:#dcebf6;
---c-交通:#5b7fb5;--c-景點:#3f9a8a;--c-美食:#d0793a;--c-住宿:#8a6bb0;--c-滑雪:#4aa3d8;--c-購物:#c5588a;
+:root{--bg:#EDE6DA;--card:#F6F1E6;--paper:#FBF8F1;--ink:#2E2A25;--sub:#6B6258;--line:#D3C9B9;--line2:#B8AD9B;--kraft:#C4A97F;--kraft-d:#9C8560;--red:#7F0019;--tk:#2A2520;
 box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
-@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#121a28;--card:#1b2638;--ink:#e8eef7;--sub:#9fb0c8;--line:#2d3b52;--acc:#6db3e3;--accsoft:#22364d}}
-:root[data-theme="dark"]{--bg:#121a28;--card:#1b2638;--ink:#e8eef7;--sub:#9fb0c8;--line:#2d3b52;--acc:#6db3e3;--accsoft:#22364d}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#201D19;--card:#2A2621;--paper:#322D27;--ink:#ECE5D8;--sub:#A99F90;--line:#443D34;--line2:#5A5247;--kraft:#A38B63;--kraft-d:#7A6745;--red:#E58A98}}
+:root[data-theme="dark"]{--bg:#201D19;--card:#2A2621;--paper:#322D27;--ink:#ECE5D8;--sub:#A99F90;--line:#443D34;--line2:#5A5247;--kraft:#A38B63;--kraft-d:#7A6745;--red:#E58A98}
 html{scroll-padding-top:env(safe-area-inset-top,0px)}
 *{box-sizing:border-box}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 "PingFang TC","Noto Sans TC","Microsoft JhengHei",system-ui,sans-serif}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 16px/1.5 "Noto Sans TC","PingFang TC","Microsoft JhengHei",system-ui,sans-serif}
 body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:var(--bg);z-index:10}
-main{max-width:560px;margin:0 auto;padding:0 16px 40px}
-header{padding:20px 0 8px}
-h1{margin:0;font-size:26px;letter-spacing:.02em}
-.meta{color:var(--sub);font-size:14px;margin-top:2px}
-.count{display:inline-block;margin-top:10px;padding:6px 14px;border-radius:999px;background:var(--accsoft);color:var(--acc);font-weight:600;font-size:14px}
-.seg{display:flex;gap:8px;margin:14px 0 4px}
-.seg button,.day{font:inherit;border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:12px;cursor:pointer}
-.seg button{flex:1;padding:8px}
-.seg button[aria-pressed=true],.day[aria-pressed=true]{background:var(--acc);border-color:var(--acc);color:#fff}
-.days{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;display:flex;gap:8px;overflow-x:auto;padding:10px 0;background:var(--bg);scrollbar-width:none}
-.day{flex:0 0 auto;min-width:64px;padding:6px 10px;text-align:center;line-height:1.25}
-.day b{display:block;font-size:17px}.day small{font-size:12px;opacity:.8}
-.dayhead{margin:10px 0 14px;font-size:18px;font-weight:700}
-.dayhead small{color:var(--sub);font-weight:400;margin-left:6px;font-size:14px}
-.tl{position:relative;margin:0;padding:0;list-style:none}
-.tl::before{content:"";position:absolute;left:55px;top:6px;bottom:6px;width:2px;background:var(--line)}
-.row{position:relative;display:flex;gap:0;margin-bottom:12px}
-.time{width:46px;flex:none;text-align:right;font-variant-numeric:tabular-nums;font-weight:600;font-size:14px;padding-top:12px;color:var(--sub)}
-.dot{position:absolute;left:50px;top:17px;width:12px;height:12px;border-radius:50%;background:var(--k);border:2px solid var(--bg)}
-.card{flex:1;margin-left:26px;background:var(--card);border:1px solid var(--line);border-left:4px solid var(--k);border-radius:12px;padding:10px 12px;cursor:pointer;min-width:0}
-.top{display:flex;align-items:center;gap:8px;justify-content:space-between}
-.title{font-weight:600}
-.tag{flex:none;font-size:12px;padding:1px 8px;border-radius:999px;background:var(--k);color:#fff}
-.st{font-size:12px;margin-left:6px;padding:1px 8px;border-radius:999px;border:1px solid var(--acc);color:var(--acc)}
-.detail{display:none;margin-top:8px;padding-top:8px;border-top:1px dashed var(--line);font-size:14px;color:var(--sub)}
-.card.open .detail{display:block}
-.detail p{margin:0 0 6px}
-.btns{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}
-.btns a{flex:1 1 40%;text-align:center;text-decoration:none;padding:8px;border-radius:10px;background:var(--accsoft);color:var(--acc);font-weight:600;font-size:14px}
-.empty{color:var(--sub);padding:24px 0;text-align:center}
-.wish{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:10px 12px;margin-bottom:8px;background:var(--card);border:1px solid var(--line);border-left:4px solid var(--k);border-radius:12px;text-decoration:none;color:var(--ink)}
-#fx{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:8}
-.wx{display:flex;gap:12px;align-items:center;margin-top:12px;padding:12px 14px;background:var(--card);border:1px solid var(--line);border-radius:14px;cursor:pointer;user-select:none}
-.wxi{font-size:34px;line-height:1}
-.wxt{font-weight:700}
-.wxs{font-size:13px;color:var(--sub)}
-.cd{margin-top:10px;padding:12px 14px;background:var(--accsoft);border-radius:14px;text-align:center}
-.cdl{font-size:13px;color:var(--acc);font-weight:600;margin-bottom:8px}
-.cdb{display:flex;justify-content:center;align-items:flex-end;gap:8px}
-.cdb small{font-size:15px;color:var(--sub);padding-bottom:12px;margin-right:6px}
-.cdtext{font-weight:700;color:var(--acc);padding:6px 0}
-.flip{position:relative;width:76px;height:64px;perspective:320px;font-variant-numeric:tabular-nums}
-.flip .h{position:absolute;left:0;right:0;height:50%;overflow:hidden;background:var(--card);color:var(--ink);backface-visibility:hidden}
-.flip .t{top:0;border-radius:10px 10px 0 0;transform-origin:50% 100%}
-.flip .b{bottom:0;border-radius:0 0 10px 10px;transform-origin:50% 0}
-.flip .n{position:absolute;left:0;right:0;height:64px;line-height:64px;text-align:center;font-size:40px;font-weight:700}
+main{max-width:560px;margin:0 auto;padding:0 22px 48px}
+a{color:var(--ink)}
+header{padding:28px 0 8px}
+.top2{display:flex;justify-content:space-between;align-items:flex-start;gap:14px}
+.top2>div:first-child{min-width:0}
+h1{margin:0;font-size:28px;font-weight:300;letter-spacing:.12em;line-height:1.3}
+.meta{color:var(--sub);font-size:12px;letter-spacing:.1em;margin-top:6px}
+.badge{display:inline-block;margin-top:18px;font-size:11px;color:var(--red);border:1px solid var(--red);padding:0 6px;letter-spacing:.14em}
+.badge[hidden]{display:none}
+.ktag{flex:none;width:132px;min-height:146px;padding:34px 0 14px;background:var(--kraft);color:var(--tk);clip-path:polygon(16% 0,84% 0,100% 11%,100% 100%,0 100%,0 11%);position:relative;z-index:9;display:flex;flex-direction:column;align-items:center}
+.ktag::before{content:"";position:absolute;top:12px;left:50%;margin-left:-6px;width:12px;height:12px;border-radius:50%;background:var(--bg);border:1px solid var(--kraft-d)}
+.kl{font-size:11px;letter-spacing:.14em}
+.cdb{display:flex;justify-content:center;align-items:flex-end;gap:3px;margin-top:8px}
+.cdb small{font-size:11px;padding-bottom:6px;margin-right:4px}
+.kt{font-size:34px;font-weight:300;line-height:1;letter-spacing:.02em;margin-top:2px;font-variant-numeric:tabular-nums}
+.kw{font-size:10px;letter-spacing:.1em;margin-top:8px}
+.flip{position:relative;width:40px;height:52px;perspective:260px;font-variant-numeric:tabular-nums}
+.flip .h{position:absolute;left:0;right:0;height:50%;overflow:hidden;background:#FBF8F1;color:#2A2520;backface-visibility:hidden}
+.flip .t{top:0;border-radius:3px 3px 0 0;transform-origin:50% 100%}
+.flip .b{bottom:0;border-radius:0 0 3px 3px;transform-origin:50% 0}
+.flip .n{position:absolute;left:0;right:0;height:52px;line-height:52px;text-align:center;font-size:30px;font-weight:300}
 .flip .t .n{top:0}.flip .b .n{bottom:0}
-.flip::after{content:"";position:absolute;left:0;right:0;top:50%;height:1px;background:var(--line);z-index:3}
+.flip::after{content:"";position:absolute;left:0;right:0;top:50%;height:1px;background:rgba(42,37,32,.28);z-index:3}
 .flip .ft{z-index:2;animation:ft .3s ease-in forwards}
 .flip .fb{z-index:2;transform:rotateX(90deg);animation:fb .3s .3s ease-out forwards}
 @keyframes ft{to{transform:rotateX(-90deg)}}
 @keyframes fb{to{transform:rotateX(0)}}
-.fl{margin-top:10px;padding:12px 14px;background:var(--card);border:1px solid var(--line);border-radius:14px}
-.flh{font-size:13px;font-weight:600;color:var(--sub);margin-bottom:6px}
-.fr{padding:8px 0;border-top:1px dashed var(--line)}
-.flh+.fr{border-top:0}
-.frm{display:flex;align-items:center;gap:8px;font-size:13px;color:var(--sub)}
-.frm b{color:var(--c-交通);font-size:14px}
-.frb{display:flex;align-items:center;gap:10px;margin-top:4px}
-.frb>div{flex:none}.frb .tm{font-size:24px;font-weight:700;font-variant-numeric:tabular-nums;line-height:1.1}
-.frb .ap{font-size:13px;color:var(--sub)}
-.frb .ln{flex:1;height:2px;background:var(--line);position:relative;min-width:24px}
-.frb .ln::after{content:"✈";position:absolute;left:50%;top:-10px;transform:translateX(-50%);font-size:14px;background:var(--card);padding:0 4px;color:var(--c-交通)}
-.frb>div:last-child{text-align:right}
-.frna{font-size:14px;color:var(--sub);padding-top:4px}
-.stay{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:8px 0;border-top:1px dashed var(--line)}
-.flh+.stay{border-top:0}
-.stn{font-weight:600}
-.std{font-size:13px;color:var(--sub)}
-.stay a{flex:none;text-decoration:none;padding:6px 12px;border-radius:10px;background:var(--accsoft);color:var(--acc);font-weight:600;font-size:13px}
+.sc{display:none;margin-top:22px;background:var(--card);padding:12px 0 0;justify-content:center;color:var(--ink)}
+.sc.on{display:flex}
+.sc svg{width:100%;max-width:360px;height:auto;display:block}
+.wx{display:flex;gap:12px;align-items:center;margin-top:22px;padding:12px 0;border-top:1px solid var(--ink);border-bottom:1px solid var(--line);cursor:pointer;user-select:none}
+.wxi{flex:none;width:30px;height:30px;color:var(--ink)}
+.wxi svg{width:30px;height:30px;display:block}
+.wxt{font-size:14px;letter-spacing:.04em}
+.wxs{font-size:12px;color:var(--sub)}
+.loc{display:flex;align-items:center;gap:8px;margin-top:8px;font-size:12px;color:var(--sub)}
+.loc button{font:inherit;flex:none;border:1px solid var(--line2);background:none;color:var(--ink);border-radius:0;padding:3px 10px;cursor:pointer;letter-spacing:.06em}
+.flh{font-size:11px;letter-spacing:.14em;color:var(--sub);margin-bottom:8px}
+.fl{margin-top:22px}
+.tk{display:flex;min-height:96px;background:var(--paper);border:1px solid var(--line);margin-bottom:10px}
+.tkm{flex:1;min-width:0;padding:12px 16px;display:flex;flex-direction:column;justify-content:space-between;gap:8px}
+.tkh{display:flex;justify-content:space-between;gap:8px;font-size:10px;letter-spacing:.14em;color:var(--sub)}
+.tkr{display:flex;align-items:center;gap:10px}
+.tkr svg{flex:none;width:36px;height:10px}
+.tkc{font-size:26px;font-weight:300;letter-spacing:.06em;line-height:1}
+.tkt{font-size:11px;color:var(--sub);margin-top:3px}
+.tkna{font-size:13px;color:var(--sub)}
+.tks{position:relative;flex:none;width:78px;border-left:1px dashed var(--line2);padding:12px 0;display:flex;flex-direction:column;align-items:center;justify-content:space-between}
+.tks::before,.tks::after{content:"";position:absolute;left:-7px;width:13px;height:13px;border-radius:50%;background:var(--bg);border:1px solid var(--line)}
+.tks::before{top:-7px;clip-path:inset(50% 0 0 0)}
+.tks::after{bottom:-7px;clip-path:inset(0 0 50% 0)}
+.tks .d{font-size:10px;letter-spacing:.1em;color:var(--sub)}
+.tks .dn{font-size:20px;font-weight:300;line-height:1}
+.tks .dir{font-size:10px;letter-spacing:.1em;color:var(--red);border:1px solid var(--red);padding:0 5px}
+.stay{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:10px 0;border-top:1px solid var(--line)}
+.flh+.stay{border-top:1px solid var(--ink)}
+.stn{font-size:15px}
+.std{font-size:12px;color:var(--sub)}
+.stay a,.btns a{flex:none;text-decoration:none;padding:5px 10px;border:1px solid var(--ink);color:var(--ink);font-size:12px;letter-spacing:.06em;text-align:center}
+.stay a:hover,.btns a:hover{color:var(--red);border-color:var(--red)}
+.seg{display:flex;gap:8px;margin:22px 0 4px}
+.seg button{flex:1;font:inherit;font-size:14px;letter-spacing:.1em;padding:7px;border:1px solid var(--line2);background:none;color:var(--ink);cursor:pointer}
+.seg button[aria-pressed=true]{background:var(--ink);border-color:var(--ink);color:var(--bg)}
+.days{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;display:flex;gap:20px;overflow-x:auto;padding:6px 0 0;background:var(--bg);border-bottom:1px solid var(--line);scrollbar-width:none}
+.day{flex:0 0 auto;font:inherit;border:0;border-bottom:1px solid transparent;margin-bottom:-1px;background:none;color:var(--sub);cursor:pointer;padding:8px 0 9px;text-align:center;line-height:1.25}
+.day b{display:block;font-size:15px;font-weight:400}.day small{font-size:11px}
+.day[aria-pressed=true]{color:var(--ink);border-bottom-color:var(--ink)}
+.day[aria-pressed=true] b{font-weight:500}
+.dayhead{margin:18px 0 6px;font-size:15px;letter-spacing:.1em}
+.dayhead small{color:var(--sub);margin-left:8px;font-size:12px}
+.tl{position:relative;margin:0;padding:0;list-style:none}
+.tl::before{content:"";position:absolute;left:54px;top:16px;bottom:16px;width:1px;background:var(--line)}
+.row{position:relative;display:grid;grid-template-columns:44px 1fr;column-gap:22px;padding:15px 0;border-bottom:1px solid var(--line)}
+.time{font-size:14px;font-variant-numeric:tabular-nums;padding-top:1px}
+.dot{position:absolute;left:52px;top:22px;width:5px;height:5px;background:var(--bg);border:1px solid var(--ink)}
+.row:has(.card.open) .dot{background:var(--ink)}
+.card{min-width:0;cursor:pointer}
+.top{display:flex;align-items:baseline;gap:8px;justify-content:space-between}
+.title{font-size:15px}
+.tag{flex:none;font-size:11px;color:var(--sub);border:1px solid var(--line2);padding:0 6px;letter-spacing:.06em}
+.st{font-size:11px;margin-left:8px;padding:0 6px;border:1px solid var(--red);color:var(--red);letter-spacing:.06em;white-space:nowrap}
+.detail{display:none;margin-top:12px;padding:12px 14px;background:var(--card);font-size:13px;color:var(--ink)}
+.card.open .detail{display:block}
+.detail p{margin:0 0 6px;display:flex;gap:10px}
+.detail p .k{flex:none;width:34px;color:var(--sub);letter-spacing:.1em}
+.btns{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.empty{color:var(--sub);padding:24px 0;text-align:center;font-size:13px}
+.wish{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:14px 0;border-bottom:1px solid var(--line);text-decoration:none;color:var(--ink);font-size:15px}
+#fx{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:8}
 #sky{position:fixed;inset:0;pointer-events:none;z-index:7;opacity:0;transition:opacity 1.2s ease}
 #sky::after{content:"";position:absolute;inset:0;opacity:0}
 #sky.sun{opacity:1;--ray:255,214,110;background:radial-gradient(110% 80% at 100% 0%,rgba(255,214,120,.5) 0%,rgba(255,226,150,.2) 30%,rgba(255,226,150,0) 62%)}
@@ -97,8 +116,6 @@ h1{margin:0;font-size:26px;letter-spacing:.02em}
 :root[data-theme="dark"] #sky.sun{opacity:1;--ray:255,214,80;background:radial-gradient(115% 85% at 100% 0%,rgba(255,216,80,.95) 0%,rgba(255,206,70,.48) 30%,rgba(255,206,70,0) 66%)}
 :root[data-theme="dark"] #sky.cloud{background:linear-gradient(rgba(0,0,0,.28),rgba(0,0,0,.14))}
 @media (prefers-reduced-motion:reduce){#sky::after{animation:none}}
-.loc{display:flex;align-items:center;gap:8px;margin-top:6px;font-size:13px;color:var(--sub)}
-.loc button{font:inherit;flex:none;border:1px solid var(--line);background:var(--card);color:var(--acc);border-radius:999px;padding:4px 12px;cursor:pointer}
 </style>
 </head>
 <body>
@@ -106,11 +123,41 @@ h1{margin:0;font-size:26px;letter-spacing:.02em}
 <canvas id="fx" aria-hidden="true"></canvas>
 <main>
 <header>
-  <h1>2027 東京</h1>
-  <div class="meta">1/16 – 1/23　東京市區與湯澤滑雪</div>
-  <section class="wx" id="wx" role="button" tabindex="0" aria-live="polite"><span class="wxi" id="wxi">🌤️</span><div><div class="wxt" id="wxt">天氣載入中…</div><div class="wxs" id="wxs">點一下可預覽天氣效果</div></div></section>
-  <div class="loc"><button id="locBtn" type="button">📍 使用目前位置</button><span id="locMsg" aria-live="polite"></span></div>
-  <section class="cd" id="cd"><div class="cdl" id="cdl"></div><div class="cdb" id="cdb"></div></section>
+  <div class="top2">
+    <div><h1>2027 東京</h1><div class="meta">1/16 – 1/23　東京・湯澤</div><span class="badge" id="badge" hidden></span></div>
+    <div class="ktag" id="ktag"><div class="kl" id="cdl"></div><div class="cdb" id="cdb"></div><div class="kw" id="kw"></div></div>
+  </div>
+  <section class="sc" id="scene" aria-hidden="true"><svg viewBox="0 0 342 200" fill="none" stroke="currentColor" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+  <rect x="0" y="170" width="342" height="30" fill="var(--line)" stroke="none"/>
+  <circle cx="166" cy="54" r="42" fill="#E2A94F" fill-opacity=".8"/>
+  <path d="M200 40h26M208 46h40" opacity=".35"/><path d="M20 52h34M30 58h20" opacity=".35"/>
+  <path d="M55 170 L150 60 L245 170 Z" fill="#B9C6CF" fill-opacity=".8"/>
+  <path d="M150 60 L122.4 92 L131 86 L139 96 L149 87 L158 97 L167 87 L177.6 92 Z" fill="#FBF8F1"/>
+  <path d="M96 140 L110 122 M204 140 L192 124" opacity=".35"/>
+  <path d="M0 170H342"/><path d="M110 178H300M150 186H250" opacity=".4"/>
+  <g fill="#8E9F7C" fill-opacity=".7"><path d="M205 170 L212 150 L219 170 Z"/><path d="M216 170 L224 146 L232 170 Z"/><path d="M228 170 L234 154 L240 170 Z"/></g>
+  <g>
+    <path d="M246 170 L261 108 L265 82 L268 52 L270 22 L272 52 L275 82 L279 108 L294 170 Z" fill="#C8553D" fill-opacity=".18"/>
+    <path d="M246 170 L261 108 L265 82 L268 52 L270 22 L272 52 L275 82 L279 108 L294 170"/>
+    <path d="M252.8 140 H287.2 M257 124 H283 M263 96 H277 M266.5 66 H273.5"/>
+    <path d="M246 170 L287.2 140 L260.1 108 M294 170 L252.8 140 L279.9 108 M261 108 L283 124 M279 108 L257 124 M265 82 L277 96 M275 82 L263 96 M268 52 L273.5 66 M272 52 L266.5 66" opacity=".7"/>
+    <rect x="254" y="100" width="32" height="8" fill="#C8553D"/>
+    <rect x="262" y="76" width="16" height="6" fill="#C8553D"/>
+    <path d="M270 22V8M268 14h4"/>
+    <path d="M266 170 V160 Q270 154 274 160 V170" fill="currentColor" fill-opacity=".15"/>
+  </g>
+  <g>
+    <rect x="34" y="118" width="8" height="52" fill="#C24A32"/><rect x="78" y="118" width="8" height="52" fill="#C24A32"/>
+    <rect x="28" y="132" width="64" height="6" fill="#C24A32"/>
+    <path d="M12 110 Q60 122 108 110 L111 104 Q60 116 9 104 Z" fill="#C24A32"/>
+    <path d="M22 117 Q60 127 98 117 L98 121 Q60 131 22 121 Z" fill="#2E2A25" fill-opacity=".85"/>
+    <rect x="56" y="126" width="8" height="7" fill="#FBF8F1"/>
+    <rect x="33" y="164" width="10" height="6" fill="#2E2A25" fill-opacity=".8"/><rect x="77" y="164" width="10" height="6" fill="#2E2A25" fill-opacity=".8"/>
+  </g>
+  <g fill="#FBF8F1" stroke-width=".8"><circle cx="20" cy="30" r="1.6"/><circle cx="110" cy="40" r="1.6"/><circle cx="196" cy="26" r="1.6"/><circle cx="236" cy="62" r="1.6"/><circle cx="14" cy="76" r="1.6"/><circle cx="324" cy="92" r="1.6"/><circle cx="90" cy="64" r="1.6"/><circle cx="180" cy="130" r="1.6"/><circle cx="324" cy="150" r="1.6"/></g>
+</svg></section>
+  <section class="wx" id="wx" role="button" tabindex="0" aria-live="polite"><span class="wxi" id="wxi"></span><div><div class="wxt" id="wxt">天氣載入中…</div><div class="wxs" id="wxs">點一下可預覽天氣效果</div></div></section>
+  <div class="loc"><button id="locBtn" type="button">使用目前位置</button><span id="locMsg" aria-live="polite"></span></div>
   <section class="fl" id="fl" aria-label="航班"></section>
   <section class="fl" id="stay" aria-label="住宿"></section>
   <div class="seg"><button id="tabTrip" aria-pressed="true">行程</button><button id="tabWish" aria-pressed="false">想去清單</button></div>
@@ -178,7 +225,7 @@ function init(){
   if (!window._jumped){ window._jumped = true; const i = dates.indexOf(todayJP()); if (i >= 0) cur = i; }   // 只在第一次載入跳到今天，之後尊重旅伴自己的選擇
   $("stay").innerHTML = stayHTML();
   tickCD();
-  if (!window._cd) window._cd = setInterval(tickCD, 30000);
+  if (!window._cd) window._cd = setInterval(tickCD, 15000);
   render();
 }
 
@@ -201,13 +248,13 @@ function tripHTML(){
     const isUrl = /^https?:\/\//.test(addr);
     const q = addr || title;
     const okLink = /^https?:\/\//.test(link || "");
-    return `<li class="row" style="--k:${COLORS[cat] || "var(--acc)"}">
+    return `<li class="row">
       <div class="time">${pad(time)}</div><span class="dot"></span>
       <div class="card" tabindex="0" role="button" aria-expanded="false">
         <div class="top"><span class="title">${esc(title)}${st ? `<span class="st">${esc(st)}</span>` : ""}</span><span class="tag">${esc(cat)}</span></div>
         <div class="detail">
-          ${addr && !isUrl ? `<p>地址／地點：${esc(addr)}</p>` : ""}${note ? `<p>備註：${esc(note)}</p>` : ""}
-          ${!addr && !note && !okLink ? `<p>還沒有更多資訊</p>` : ""}
+          ${addr && !isUrl ? `<p><span class="k">地點</span><span>${esc(addr)}</span></p>` : ""}${note ? `<p><span class="k">備註</span><span>${esc(note)}</span></p>` : ""}
+          ${!addr && !note && !okLink ? `<p><span>還沒有更多資訊</span></p>` : ""}
           <div class="btns"><a href="${isUrl ? esc(addr) : mapQ(q)}" target="_blank" rel="noopener">在地圖開啟</a><a href="${dirQ(isUrl ? title : q)}" target="_blank" rel="noopener">導航路線</a>${okLink ? `<a href="${esc(link)}" target="_blank" rel="noopener">參考連結</a>` : ""}</div>
         </div></div></li>`;
   }).join("");
@@ -218,7 +265,7 @@ function tripHTML(){
 
 function wishHTML(){
   return `<div class="dayhead">想去清單<small>${WISH.length} 個地點</small></div>` +
-    WISH.map(([n, c, a]) => `<a class="wish" style="--k:${COLORS[c]}" href="${/^https?:\/\//.test(a || "") ? esc(a) : mapQ(a || n)}" target="_blank" rel="noopener"><span>${esc(n)}</span><span class="tag" style="background:${COLORS[c]}">${esc(c || "")}</span></a>`).join("");
+    WISH.map(([n, c, a]) => `<a class="wish" href="${/^https?:\/\//.test(a || "") ? esc(a) : mapQ(a || n)}" target="_blank" rel="noopener"><span>${esc(n)}</span><span class="tag">${esc(c || "")}</span></a>`).join("");
 }
 
 // ===== 事件：用「事件委派」，只在容器上監聽一次 =====
@@ -249,18 +296,25 @@ function startTime(){
   return new Date(d + "T" + (ts[0] || "00:00") + ":00+08:00");   // 以台灣時間的起飛時刻為準
 }
 let cdEls = null;
+const FORCE = (() => { try { return new URLSearchParams(location.search).get("cd"); } catch (e) { return null; } })();   // ?cd=done 可預覽「倒數完成」畫面
 function tickCD(){
-  const ms = startTime() - new Date();
+  let ms = startTime() - new Date();
+  if (FORCE === "done") ms = -1;
   if (isNaN(ms)) return;
-  const L = $("cdl"), B = $("cdb");
+  const L = $("cdl"), B = $("cdb"), K = $("kw"), BD = $("badge"), SC = $("scene");
   if (ms <= 0){
     const t = todayJP(), n = Math.round((new Date(t + "T00:00:00") - new Date(dates[0] + "T00:00:00")) / 864e5) + 1;   // 與日期列的「Day N」一致
-    cdEls = null; L.textContent = "";
-    B.innerHTML = `<span class="cdtext">${t <= dates[dates.length - 1] ? "旅程進行中・第 " + n + " 天" : "旅程已結束"}</span>`;
+    const tm = new Date().toLocaleTimeString("en-GB", {timeZone: "Asia/Tokyo", hour: "2-digit", minute: "2-digit", hour12: false});
+    cdEls = null; L.textContent = "東京當地";
+    B.innerHTML = `<span class="kt">${tm}</span>`;
+    K.textContent = `週${WEEK[new Date(t + "T00:00:00").getDay()]}　UTC+9`;
+    BD.hidden = false; BD.textContent = t > dates[dates.length - 1] ? "旅程已結束" : (n >= 1 ? "旅程進行中・第 " + n + " 天" : "已出發");
+    SC.classList.add("on");
     return;
   }
+  SC.classList.remove("on"); $("badge").hidden = true; K.textContent = "";
   if (!cdEls){
-    L.textContent = "距離起飛還有"; B.innerHTML = "";
+    L.textContent = "距離起飛"; B.innerHTML = "";
     cdEls = [mkFlip(), mkFlip()];
     const u = t => Object.assign(document.createElement("small"), {textContent: t});
     B.append(cdEls[0], u("天"), cdEls[1], u("時"));
@@ -276,15 +330,18 @@ const FLIGHTS = [
   {dir: "去程", date: "2027-01-16", no: "Peach MM626", dep: ["10:40", "桃園"], arr: ["14:55", "成田"]},
   {dir: "回程", date: "2027-01-23", no: "", dep: null, arr: null}
 ];
+const IATA = {桃園: "TPE", 松山: "TSA", 高雄: "KHH", 成田: "NRT", 羽田: "HND", 關西: "KIX", 中部: "NGO", 福岡: "FUK"};
 function flightsHTML(){
   return `<div class="flh">航班（皆為當地時間）</div>` + FLIGHTS.map(f => {
     const dt = new Date(f.date + "T00:00:00");
-    const head = `<div class="frm"><b>${esc(f.dir)}</b><span>${dt.getMonth()+1}/${dt.getDate()}（${WEEK[dt.getDay()]}）</span>${f.no ? `<span>${esc(f.no)}</span>` : ""}</div>`;
-    if (!f.dep || !f.arr) return `<div class="fr">${head}<div class="frna">班次與時間尚未填寫</div></div>`;
-    return `<div class="fr">${head}<div class="frb">
-      <div><div class="tm">${esc(f.dep[0])}</div><div class="ap">${esc(f.dep[1])}</div></div>
-      <div class="ln"></div>
-      <div><div class="tm">${esc(f.arr[0])}</div><div class="ap">${esc(f.arr[1])}</div></div></div></div>`;
+    const stub = `<div class="tks"><span class="d">${WEEK[dt.getDay()] ? "週" + WEEK[dt.getDay()] : ""}</span><span class="dn">${dt.getMonth()+1}/${dt.getDate()}</span><span class="dir">${esc(f.dir)}</span></div>`;
+    const head = `<div class="tkh"><span>${esc(f.dir)}</span><span>${esc(f.no || "")}</span></div>`;
+    if (!f.dep || !f.arr) return `<div class="tk"><div class="tkm">${head}<div class="tkna">班次與時間尚未填寫</div></div>${stub}</div>`;
+    const c = x => esc(IATA[x[1]] || x[1]);
+    return `<div class="tk"><div class="tkm">${head}<div class="tkr">
+      <div><div class="tkc">${c(f.dep)}</div><div class="tkt">${esc(f.dep[1])}　${esc(f.dep[0])}</div></div>
+      <svg viewBox="0 0 36 10" fill="none" stroke="currentColor" stroke-width="1" aria-hidden="true"><path d="M0 5h33M29 1l4 4-4 4"/></svg>
+      <div><div class="tkc">${c(f.arr)}</div><div class="tkt">${esc(f.arr[1])}　${esc(f.arr[0])}</div></div></div></div>${stub}</div>`;
   }).join("");
 }
 $("fl").innerHTML = flightsHTML();
@@ -353,19 +410,31 @@ function wxLoc(){   // 1/19–1/22 住湯澤，其餘顯示東京
   const d = new Date().toLocaleDateString("sv-SE", {timeZone: "Asia/Tokyo"});
   return d >= "2027-01-19" && d <= "2027-01-22" ? LOCS.yuzawa : LOCS.tokyo;
 }
+const CL = "M7 16h10a4 4 0 0 0 .6-7.95A5.5 5.5 0 0 0 7 7.5 4.3 4.3 0 0 0 7 16z";
+const ICONS = {
+  sun: '<circle cx="12" cy="12" r="4.5"/><path d="M12 2.5v2.5M12 19v2.5M2.5 12H5M19 12h2.5M5.3 5.3l1.8 1.8M16.9 16.9l1.8 1.8M5.3 18.7l1.8-1.8M16.9 7.1l1.8-1.8"/>',
+  moon: '<path d="M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5z"/>',
+  partly: '<circle cx="8" cy="8" r="3"/><path d="M8 2v1.5M2 8h1.5M3.8 3.8l1 1M12.2 3.8l-1 1"/><path d="M9 20h8.5a3.5 3.5 0 0 0 .4-7A4.8 4.8 0 0 0 9.5 12 3.6 3.6 0 0 0 9 20z"/>',
+  cloud: '<path d="M7 19h10a4 4 0 0 0 .6-7.95A5.5 5.5 0 0 0 7 10.5 4.3 4.3 0 0 0 7 19z"/>',
+  fog: '<path d="M4 8h16M6 12h12M4 16h16M7 20h10"/>',
+  rain: '<path d="' + CL + '"/><path d="M8 19l-1 2.5M12 19l-1 2.5M16 19l-1 2.5"/>',
+  snow: '<path d="' + CL + '"/><circle cx="8" cy="20" r=".8"/><circle cx="12" cy="21" r=".8"/><circle cx="16" cy="20" r=".8"/>',
+  storm: '<path d="' + CL + '"/><path d="M12.5 15l-2.5 3.5h3L10.5 22"/>'
+};
+const ico = k => `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${ICONS[k] || ICONS.partly}</svg>`;
 function wxInfo(c){   // WMO 天氣代碼 → [特效種類, 圖示, 文字]
-  if (c === 0) return ["clear", "☀️", "晴"];
-  if (c <= 2) return ["cloud", "⛅", "多雲"];
-  if (c === 3) return ["cloud", "☁️", "陰"];
-  if (c === 45 || c === 48) return ["cloud", "🌫️", "霧"];
-  if (c <= 57) return ["rain", "🌦️", "毛毛雨"];
-  if (c <= 67) return ["rain", "🌧️", "雨"];
-  if (c <= 77) return ["snow", "❄️", "雪"];
-  if (c <= 82) return ["rain", "🌧️", "陣雨"];
-  if (c <= 86) return ["snow", "🌨️", "陣雪"];
-  return ["rain", "⛈️", "雷雨"];
+  if (c === 0) return ["clear", "sun", "晴"];
+  if (c <= 2) return ["cloud", "partly", "多雲"];
+  if (c === 3) return ["cloud", "cloud", "陰"];
+  if (c === 45 || c === 48) return ["cloud", "fog", "霧"];
+  if (c <= 57) return ["rain", "rain", "毛毛雨"];
+  if (c <= 67) return ["rain", "rain", "雨"];
+  if (c <= 77) return ["snow", "snow", "雪"];
+  if (c <= 82) return ["rain", "rain", "陣雨"];
+  if (c <= 86) return ["snow", "snow", "陣雪"];
+  return ["rain", "storm", "雷雨"];
 }
-const PREV = [null, ["clear", "☀️", "晴天"], ["cloud", "☁️", "陰天"], ["rain", "🌧️", "下雨"], ["snow", "❄️", "下雪"]];
+const PREV = [null, ["clear", "sun", "晴天"], ["cloud", "cloud", "陰天"], ["rain", "rain", "下雨"], ["snow", "snow", "下雪"]];
 let WX = null, prev = 0, MODE = "trip", GEO = null;   // MODE: trip＝依行程城市；gps＝依手機目前位置
 try { if (localStorage.getItem("wxmode") === "gps") MODE = "gps"; } catch (e) {}
 const saveMode = () => { try { localStorage.setItem("wxmode", MODE); } catch (e) {} };
@@ -393,7 +462,7 @@ function getPos(){
   });
 }
 function locUI(msg){
-  $("locBtn").textContent = MODE === "gps" ? "改用行程城市" : "📍 使用目前位置";
+  $("locBtn").textContent = MODE === "gps" ? "改用行程城市" : "使用目前位置";
   $("locMsg").textContent = msg || (MODE === "gps" ? "天氣依你目前位置" : "天氣依行程城市（" + wxLoc().n + "）");
 }
 // 天空效果：晴天右上角陽光、陰天整體變暗（pointer-events:none，不影響操作）
@@ -401,10 +470,10 @@ function setSky(k){ $("sky").className = k === "clear" ? "sun" : k === "cloud" ?
 
 function showWX(){
   const p = PREV[prev];
-  if (p){ $("wxi").textContent = p[1]; $("wxt").textContent = "預覽：" + p[2]; $("wxs").textContent = "再點一下換下一種，點完會回到實際天氣"; setFx(p[0]); setSky(p[0]); return; }
-  if (!WX){ $("wxi").textContent = "🌤️"; $("wxt").textContent = "天氣暫時無法取得"; $("wxs").textContent = "點一下可預覽天氣效果"; setFx("none"); setSky("none"); return; }
+  if (p){ $("wxi").innerHTML = ico(p[1]); $("wxt").textContent = "預覽：" + p[2]; $("wxs").textContent = "再點一下換下一種，點完會回到實際天氣"; setFx(p[0]); setSky(p[0]); return; }
+  if (!WX){ $("wxi").innerHTML = ico("partly"); $("wxt").textContent = "天氣暫時無法取得"; $("wxs").textContent = "點一下可預覽天氣效果"; setFx("none"); setSky("none"); return; }
   const [k, ic, tx] = wxInfo(WX.code), night = WX.day === 0;
-  $("wxi").textContent = k === "clear" && night ? "🌙" : ic;
+  $("wxi").innerHTML = ico(k === "clear" && night ? "moon" : ic);
   $("wxt").textContent = WX.loc + (WX.gps ? "" : "今天") + "・" + tx;
   $("wxs").textContent = `現在 ${WX.now}°　${WX.lo}°～${WX.hi}°　降雨機率 ${WX.pop}%`;
   setFx(k); setSky(k === "clear" && night ? "none" : k);   // 晴朗的夜晚不顯示陽光
