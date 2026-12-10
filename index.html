@@ -149,7 +149,10 @@ body:not([data-tab="trip"]) #fl,body:not([data-tab="trip"]) #stay{display:none}
 #viewer .bar button{font:inherit;font-size:14px;letter-spacing:.08em;border:1px solid #bbb3a4;background:none;color:#1d1b19;border-radius:5px;padding:6px 12px;cursor:pointer}
 #viewer .bar .r{display:flex;gap:8px}
 #viewer .body{flex:1;min-height:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;padding:12px;overflow:auto}
-#viewer img{max-width:100%;max-height:100%;object-fit:contain}
+#viewer img{max-width:100%;max-height:100%;object-fit:contain;cursor:zoom-in}
+#viewer img.z{max-width:none;max-height:none;width:220%;cursor:zoom-out}
+#viewer .body.zz{justify-content:flex-start;align-items:flex-start}
+#viewer .hint{font-size:11px;color:#8a8478;letter-spacing:.08em}
 #viewer .ttl{font-size:15px;letter-spacing:.06em;text-align:center;padding-bottom:max(12px,env(safe-area-inset-bottom,0px))}
 #fx{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:8}
 #sky{position:fixed;inset:0;pointer-events:none;z-index:7;opacity:0;transition:opacity 1.2s ease}
@@ -212,7 +215,7 @@ body:not([data-tab="trip"]) #fl,body:not([data-tab="trip"]) #stay{display:none}
 </header>
 <div id="view"></div>
 <div id="viewer" hidden><div class="bar"><button id="vClose">關閉</button><div class="r"><button id="vName">改名</button><button id="vDel">刪除</button></div></div><div class="body" id="vBody"></div><div class="ttl" id="vTtl"></div></div>
-<footer style="margin-top:28px;font-size:10px;letter-spacing:.1em;color:var(--sub);text-align:center">版本 r16　12/10 16:45</footer>
+<footer style="margin-top:28px;font-size:10px;letter-spacing:.1em;color:var(--sub);text-align:center">版本 r17　12/10 17:00</footer>
 </main>
 <script>
 // ===== 資料：每筆 = [日期, 時間, 標題, 分類, 地址或地圖連結, 備註, 狀態, 參考連結(選填), 菜單連結(選填，美食用)] =====
@@ -313,7 +316,7 @@ function tripHTML(){
         <div class="detail">
           ${addr && !isUrl ? `<p><span class="k">地點</span><span>${esc(addr)}</span></p>` : ""}${note ? `<p><span class="k">備註</span><span>${esc(note)}</span></p>` : ""}
           ${!addr && !note && !okLink ? `<p><span>還沒有更多資訊</span></p>` : ""}
-          <div class="btns"><a href="${isUrl ? esc(addr) : mapQ(q)}" target="_blank" rel="noopener" class="ic" aria-label="在地圖開啟" title="在地圖開啟"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21.5s-6.8-5.9-6.8-11.6a6.8 6.8 0 0 1 13.6 0c0 5.7-6.8 11.6-6.8 11.6z"/><circle cx="12" cy="9.9" r="2.5"/></svg></a><a href="${dirQ(isUrl ? title : q)}" target="_blank" rel="noopener">導航路線</a>${menuUrl ? `<a href="${esc(menuUrl)}" target="_blank" rel="noopener">菜單</a>` : ""}${okLink ? `<a href="${esc(link)}" target="_blank" rel="noopener">參考連結</a>` : ""}</div>
+          <div class="btns"><a href="${isUrl ? esc(addr) : mapQ(q)}" target="_blank" rel="noopener" class="ic" aria-label="在地圖開啟" title="在地圖開啟"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21.5s-6.8-5.9-6.8-11.6a6.8 6.8 0 0 1 13.6 0c0 5.7-6.8 11.6-6.8 11.6z"/><circle cx="12" cy="9.9" r="2.5"/></svg></a><a href="${dirQ(isUrl ? title : q)}" target="_blank" rel="noopener">導航路線</a>${menuUrl ? `<a href="${esc(menuUrl)}" target="_blank" rel="noopener" data-menu="${esc(menuUrl)}" data-title="${esc(title)}">菜單</a>` : ""}${okLink ? `<a href="${esc(link)}" target="_blank" rel="noopener">參考連結</a>` : ""}</div>
         </div></div></li>`;
   }).join("");
   return `<nav class="days">${tabs}</nav>
@@ -705,18 +708,33 @@ function walHTML(){
 }
 async function walOpen(id){
   const w = WAL.find(x => x.id === id); if (!w) return; walCur = w;
+  $("vName").hidden = false; $("vDel").hidden = false; $("vBody").classList.remove("zz");
   if (walUrl) URL.revokeObjectURL(walUrl);
   walUrl = URL.createObjectURL(w.blob);
   $("vBody").innerHTML = w.kind === "pdf" ? `<div style="text-align:center;line-height:2">這是 PDF 票券<br><button class="btn" id="vPdf">開啟 PDF</button></div>` : `<img alt="${esc(w.name)}" src="${walUrl}">`;
-  $("vTtl").textContent = w.name; $("viewer").hidden = false;
+  $("vTtl").textContent = w.name; showViewer();
   const pb = $("vPdf"); if (pb) pb.onclick = () => window.open(walUrl, "_blank");
   try { wakeLk = await navigator.wakeLock.request("screen"); } catch (e) {}   // 看票券時螢幕不會自動變暗關閉
 }
-function walClose(){ $("viewer").hidden = true; walCur = null; try { wakeLk && wakeLk.release(); } catch (e) {} wakeLk = null; if (walUrl) { URL.revokeObjectURL(walUrl); walUrl = ""; } }
-$("vClose").onclick = walClose;
+let vPushed = false;
+function showViewer(){ $("viewer").hidden = false; if (!vPushed){ try { history.pushState({v: 1}, ""); vPushed = true; } catch (e) {} } }
+window.addEventListener("popstate", () => { if (!$("viewer").hidden){ vPushed = false; walClose(true); } });
+function walClose(fromPop){ $("viewer").hidden = true; if (!fromPop && vPushed){ vPushed = false; try { history.back(); } catch (e) {} } walCur = null; try { wakeLk && wakeLk.release(); } catch (e) {} wakeLk = null; if (walUrl) { URL.revokeObjectURL(walUrl); walUrl = ""; } }
+$("vClose").onclick = () => walClose();
+const IMG_RE = /\.(jpe?g|png|webp|gif|avif)(\?|#|$)/i;
+function openMenu(url, title){
+  walCur = null; $("vName").hidden = true; $("vDel").hidden = true;
+  const body = $("vBody"); body.classList.remove("zz");
+  body.innerHTML = `<img alt="${esc(title)}" src="${esc(url)}">`;
+  const im = body.querySelector("img");
+  im.onclick = () => { const z = im.classList.toggle("z"); body.classList.toggle("zz", z); };
+  im.onerror = () => { body.innerHTML = `<div style="text-align:center;line-height:2;color:#444">圖片載入失敗<br><a href="${esc(url)}" target="_blank" rel="noopener" style="color:#444">在新分頁開啟</a></div>`; };
+  $("vTtl").innerHTML = `${esc(title)}<div class="hint">點圖片可放大／縮小</div>`;
+  showViewer();
+}
 $("vName").onclick = async () => { if (!walCur) return; const v = prompt("票券名稱", walCur.name); if (v === null || !v.trim()) return; walCur.name = v.trim().slice(0, 40); await walReq("readwrite", st => st.put(walCur)); $("vTtl").textContent = walCur.name; walLoad(); };
 $("vDel").onclick = async () => { if (!walCur || !confirm("確定要刪除這張票券嗎？刪除後無法復原。")) return; const id = walCur.id; walClose(); await walReq("readwrite", st => st.delete(id)); walLoad(); };
-$("view").addEventListener("click", e => { const b = e.target.closest("[data-act]"); if (!b) return; if (b.dataset.act === "walpick") $("walF").click(); else if (b.dataset.act === "walopen") walOpen(b.dataset.id); });
+$("view").addEventListener("click", e => { const m = e.target.closest("a[data-menu]"); if (m && IMG_RE.test(m.dataset.menu)){ e.preventDefault(); e.stopPropagation(); openMenu(m.dataset.menu, m.dataset.title || "菜單"); return; } const b = e.target.closest("[data-act]"); if (!b) return; if (b.dataset.act === "walpick") $("walF").click(); else if (b.dataset.act === "walopen") walOpen(b.dataset.id); });
 $("view").addEventListener("change", async e => { if (e.target.id === "walF" && e.target.files.length){ await walImport([...e.target.files]); } });
 document.addEventListener("visibilitychange", () => { if (!document.hidden && walCur && !wakeLk) navigator.wakeLock && navigator.wakeLock.request("screen").then(l => wakeLk = l).catch(() => {}); });
 
