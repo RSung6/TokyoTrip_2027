@@ -328,7 +328,7 @@ function tickCD(){
 // 資料直接寫在這裡（航班很少變動）。填好回程後，把 dep / arr 改成 ["時間","機場"] 即可
 const FLIGHTS = [
   {dir: "去程", date: "2027-01-16", no: "Peach MM626", dep: ["10:40", "桃園"], arr: ["14:55", "成田"]},
-  {dir: "回程", date: "2027-01-23", no: "", dep: null, arr: null}
+  {dir: "回程", date: "2027-01-23", no: "Jetstar GK015", dep: ["12:30", "成田"], arr: ["15:45", "桃園"]}
 ];
 const IATA = {桃園: "TPE", 松山: "TSA", 高雄: "KHH", 成田: "NRT", 羽田: "HND", 關西: "KIX", 中部: "NGO", 福岡: "FUK"};
 function flightsHTML(){
