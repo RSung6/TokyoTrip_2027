@@ -113,8 +113,8 @@ h1{margin:0;font-size:28px;font-weight:300;letter-spacing:.12em;line-height:1.3}
  -webkit-mask-image:radial-gradient(120% 95% at 100% 0%,transparent 0%,#000 26%,transparent 74%);mask-image:radial-gradient(120% 95% at 100% 0%,transparent 0%,#000 26%,transparent 74%)}
 @keyframes rays{0%,100%{opacity:.65}50%{opacity:1}}
 #sky.cloud{opacity:1;background:linear-gradient(rgba(40,55,80,.2),rgba(40,55,80,.09))}
-@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) #sky.sun{opacity:1;--ray:255,214,80;background:radial-gradient(115% 85% at 100% 0%,rgba(255,216,80,.95) 0%,rgba(255,206,70,.48) 30%,rgba(255,206,70,0) 66%)}:root:not([data-theme="light"]) #sky.cloud{background:linear-gradient(rgba(0,0,0,.28),rgba(0,0,0,.14))}}
-:root[data-theme="dark"] #sky.sun{opacity:1;--ray:255,214,80;background:radial-gradient(115% 85% at 100% 0%,rgba(255,216,80,.95) 0%,rgba(255,206,70,.48) 30%,rgba(255,206,70,0) 66%)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) #sky.sun{opacity:1;--ray:255,228,180;background:radial-gradient(115% 85% at 100% 0%,rgba(255,230,185,.42) 0%,rgba(255,226,175,.2) 30%,rgba(255,226,175,0) 66%)}:root:not([data-theme="light"]) #sky.cloud{background:linear-gradient(rgba(0,0,0,.28),rgba(0,0,0,.14))}}
+:root[data-theme="dark"] #sky.sun{opacity:1;--ray:255,228,180;background:radial-gradient(115% 85% at 100% 0%,rgba(255,230,185,.42) 0%,rgba(255,226,175,.2) 30%,rgba(255,226,175,0) 66%)}
 :root[data-theme="dark"] #sky.cloud{background:linear-gradient(rgba(0,0,0,.28),rgba(0,0,0,.14))}
 @media (prefers-reduced-motion:reduce){#sky::after{animation:none}}
 </style>
@@ -164,6 +164,7 @@ h1{margin:0;font-size:28px;font-weight:300;letter-spacing:.12em;line-height:1.3}
   <div class="seg"><button id="tabTrip" aria-pressed="true">行程</button><button id="tabWish" aria-pressed="false">想去清單</button></div>
 </header>
 <div id="view"></div>
+<footer style="margin-top:28px;font-size:10px;letter-spacing:.1em;color:var(--sub);text-align:center">版本 r5　12/10 12:00</footer>
 </main>
 <script>
 // ===== 資料：每筆 = [日期, 時間, 標題, 分類, 地址或地圖連結, 備註, 狀態, 參考連結(選填)] =====
