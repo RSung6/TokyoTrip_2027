@@ -89,7 +89,7 @@ body:not([data-tab="trip"]) #fl,body:not([data-tab="trip"]) #stay{display:none}
 .btns a.ic svg{display:block}
 .stay a:hover,.btns a:hover{color:var(--red);border-color:var(--red)}
 .seg{position:fixed;left:0;right:0;bottom:0;z-index:9;max-width:560px;margin:0 auto;display:flex;background:var(--bg);border-top:1px solid var(--line);padding-bottom:env(safe-area-inset-bottom,0px)}
-.seg button{flex:1;font:inherit;font-size:14px;letter-spacing:.14em;padding:14px 0 13px;border:0;border-top:2px solid transparent;margin-top:-1px;background:none;color:var(--sub);cursor:pointer}
+.seg button{transition:color .25s,border-color .25s;flex:1;font:inherit;font-size:14px;letter-spacing:.14em;padding:14px 0 13px;border:0;border-top:2px solid transparent;margin-top:-1px;background:none;color:var(--sub);cursor:pointer}
 .seg button[aria-pressed=true]{color:var(--ink);border-top-color:var(--ink);font-weight:500}
 .days{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;display:flex;gap:20px;overflow-x:auto;padding:6px 0 0;background:var(--bg);border-bottom:1px solid var(--line);scrollbar-width:none}
 .day{flex:0 0 auto;font:inherit;border:0;border-bottom:1px solid transparent;margin-bottom:-1px;background:none;color:var(--sub);cursor:pointer;padding:8px 0 9px;text-align:center;line-height:1.25}
@@ -215,7 +215,7 @@ body:not([data-tab="trip"]) #fl,body:not([data-tab="trip"]) #stay{display:none}
 </header>
 <div id="view"></div>
 <div id="viewer" hidden><div class="bar"><button id="vClose">關閉</button><div class="r"><button id="vName">改名</button><button id="vDel">刪除</button></div></div><div class="body" id="vBody"></div><div class="ttl" id="vTtl"></div></div>
-<footer style="margin-top:28px;font-size:10px;letter-spacing:.1em;color:var(--sub);text-align:center">版本 r17　12/10 17:00</footer>
+<footer style="margin-top:28px;font-size:10px;letter-spacing:.1em;color:var(--sub);text-align:center">版本 r19　12/10 17:50</footer>
 </main>
 <script>
 // ===== 資料：每筆 = [日期, 時間, 標題, 分類, 地址或地圖連結, 備註, 狀態, 參考連結(選填), 菜單連結(選填，美食用)] =====
@@ -293,6 +293,7 @@ function render(){
   if (b) nav.scrollLeft = b.offsetLeft - nav.clientWidth / 2 + b.offsetWidth / 2;
 }
 
+const fixGH = u => { const m = /^https:\/\/github\.com\/([^/]+)\/([^/]+)\/(?:blob|raw)\/([^/]+)\/([^?#]+)/.exec(u || ""); return m ? `https://raw.githubusercontent.com/${m[1]}/${m[2]}/${m[3]}/${m[4]}` : u; };   // 貼成 GitHub 圖片「檢視頁」網址時，自動換成圖片本身的網址
 function tripHTML(){
   const tabs = dates.map((d, i) => {
     const dt = new Date(d + "T00:00:00");
@@ -306,7 +307,7 @@ function tripHTML(){
     const okLink = /^https?:\/\//.test(link || "");
     let menuUrl = "";   // 美食才有「菜單」按鈕：試算表第 9 欄有填連結就用它，沒填就用「店名＋菜單」去 Google 搜尋（店名太籠統如「午餐」則不顯示）
     if (cat === "美食"){
-      if (/^https?:\/\//.test(menu || "")) menuUrl = menu;
+      if (/^https?:\/\//.test(menu || "")) menuUrl = fixGH(menu);
       else if (!/^(早|午|晚|宵)(餐|夜)$|^(下午茶|早午餐|午晚餐|點心|宵夜)$/.test((title || "").trim())) menuUrl = "https://www.google.com/search?q=" + encodeURIComponent(title + (addr && !isUrl ? " " + addr : "") + " 菜單");
     }
     return `<li class="row">
@@ -337,11 +338,24 @@ $("view").addEventListener("click", e => {
   if (c && !e.target.closest("a")){ c.classList.toggle("open"); c.setAttribute("aria-expanded", c.classList.contains("open")); }
 });
 $("view").addEventListener("keydown", e => { if (e.key === "Enter" && e.target.classList.contains("card")) e.target.click(); });
-$("tabTrip").onclick = () => { tab = "trip"; render(); };
-$("tabWish").onclick = () => { tab = "wish"; render(); toView(); };
 const toView = () => $("view").scrollIntoView({block: "start"});
-$("tabWal").onclick = () => { tab = "wal"; render(); toView(); walLoad(); };
-$("tabExp").onclick = () => { tab = "exp"; render(); toView(); loadExp(); loadRate(); };
+const TABS = ["trip", "wal", "wish", "exp"];
+const calm = () => { try { return matchMedia("(prefers-reduced-motion: reduce)").matches; } catch (e) { return false; } };
+function go(t, after){   // 切換分頁：舊內容淡出並微微滑開，新內容從切換方向滑入
+  if (t === tab){ if (t !== "trip") toView(); return; }
+  const dir = TABS.indexOf(t) > TABS.indexOf(tab) ? 1 : -1, v = $("view");
+  const swap = () => { tab = t; render(); if (t !== "trip") toView(); else window.scrollTo(0, 0); if (after) after();
+    if (calm() || !v.animate) return;
+    v.animate([{opacity: 0, transform: `translateX(${dir * 18}px)`}, {opacity: 1, transform: "none"}], {duration: 280, easing: "cubic-bezier(.22,.61,.36,1)"});
+    [$("fl"), $("stay")].forEach(e => e.animate([{opacity: 0}, {opacity: 1}], {duration: 280, easing: "ease-out"})); };
+  if (calm() || !v.animate){ swap(); return; }
+  const out = v.animate([{opacity: 1, transform: "none"}, {opacity: 0, transform: `translateX(${-dir * 14}px)`}], {duration: 120, easing: "ease-in", fill: "forwards"});
+  out.finished.then(() => { out.cancel(); swap(); }, () => { out.cancel(); swap(); });
+}
+$("tabTrip").onclick = () => go("trip");
+$("tabWal").onclick = () => go("wal", walLoad);
+$("tabWish").onclick = () => go("wish");
+$("tabExp").onclick = () => go("exp", () => { loadExp(); loadRate(); });
 
 // ===== 翻牌倒數 =====
 const REDUCE = matchMedia("(prefers-reduced-motion: reduce)").matches;
