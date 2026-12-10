@@ -85,6 +85,8 @@ h1{margin:0;font-size:28px;font-weight:300;letter-spacing:.12em;line-height:1.3}
 #view{padding-top:6px}
 body:not([data-tab="trip"]) #fl,body:not([data-tab="trip"]) #stay{display:none}
 .stay a,.btns a{border-radius:5px;flex:none;text-decoration:none;padding:5px 10px;border:1px solid var(--ink);color:var(--ink);font-size:12px;letter-spacing:.06em;text-align:center}
+.btns a.ic{display:inline-flex;align-items:center;justify-content:center;padding:5px 12px}
+.btns a.ic svg{display:block}
 .stay a:hover,.btns a:hover{color:var(--red);border-color:var(--red)}
 .seg{position:fixed;left:0;right:0;bottom:0;z-index:9;max-width:560px;margin:0 auto;display:flex;background:var(--bg);border-top:1px solid var(--line);padding-bottom:env(safe-area-inset-bottom,0px)}
 .seg button{flex:1;font:inherit;font-size:14px;letter-spacing:.14em;padding:14px 0 13px;border:0;border-top:2px solid transparent;margin-top:-1px;background:none;color:var(--sub);cursor:pointer}
@@ -210,10 +212,10 @@ body:not([data-tab="trip"]) #fl,body:not([data-tab="trip"]) #stay{display:none}
 </header>
 <div id="view"></div>
 <div id="viewer" hidden><div class="bar"><button id="vClose">關閉</button><div class="r"><button id="vName">改名</button><button id="vDel">刪除</button></div></div><div class="body" id="vBody"></div><div class="ttl" id="vTtl"></div></div>
-<footer style="margin-top:28px;font-size:10px;letter-spacing:.1em;color:var(--sub);text-align:center">版本 r13　12/10 15:50</footer>
+<footer style="margin-top:28px;font-size:10px;letter-spacing:.1em;color:var(--sub);text-align:center">版本 r16　12/10 16:45</footer>
 </main>
 <script>
-// ===== 資料：每筆 = [日期, 時間, 標題, 分類, 地址或地圖連結, 備註, 狀態, 參考連結(選填)] =====
+// ===== 資料：每筆 = [日期, 時間, 標題, 分類, 地址或地圖連結, 備註, 狀態, 參考連結(選填), 菜單連結(選填，美食用)] =====
 // 之後這一段會改成從你的 Google 試算表讀取
 let TRIP = [
 ["2027-01-16","10:40","Peach MM626 桃園 → 成田","交通","","10:40 起飛，14:55 抵達東京成田",""],
@@ -295,10 +297,15 @@ function tripHTML(){
   }).join("");
   const dt = new Date(dates[cur] + "T00:00:00");
   const rows = TRIP.filter(r => r[0] === dates[cur]).sort((a, b) => pad(a[1]).localeCompare(pad(b[1])));
-  const items = rows.map(([, time, title, cat, addr, note, st, link]) => {
+  const items = rows.map(([, time, title, cat, addr, note, st, link, menu]) => {
     const isUrl = /^https?:\/\//.test(addr);
     const q = addr || title;
     const okLink = /^https?:\/\//.test(link || "");
+    let menuUrl = "";   // 美食才有「菜單」按鈕：試算表第 9 欄有填連結就用它，沒填就用「店名＋菜單」去 Google 搜尋（店名太籠統如「午餐」則不顯示）
+    if (cat === "美食"){
+      if (/^https?:\/\//.test(menu || "")) menuUrl = menu;
+      else if (!/^(早|午|晚|宵)(餐|夜)$|^(下午茶|早午餐|午晚餐|點心|宵夜)$/.test((title || "").trim())) menuUrl = "https://www.google.com/search?q=" + encodeURIComponent(title + (addr && !isUrl ? " " + addr : "") + " 菜單");
+    }
     return `<li class="row">
       <div class="time">${pad(time)}</div><span class="dot"></span>
       <div class="card" tabindex="0" role="button" aria-expanded="false">
@@ -306,7 +313,7 @@ function tripHTML(){
         <div class="detail">
           ${addr && !isUrl ? `<p><span class="k">地點</span><span>${esc(addr)}</span></p>` : ""}${note ? `<p><span class="k">備註</span><span>${esc(note)}</span></p>` : ""}
           ${!addr && !note && !okLink ? `<p><span>還沒有更多資訊</span></p>` : ""}
-          <div class="btns"><a href="${isUrl ? esc(addr) : mapQ(q)}" target="_blank" rel="noopener">在地圖開啟</a><a href="${dirQ(isUrl ? title : q)}" target="_blank" rel="noopener">導航路線</a>${okLink ? `<a href="${esc(link)}" target="_blank" rel="noopener">參考連結</a>` : ""}</div>
+          <div class="btns"><a href="${isUrl ? esc(addr) : mapQ(q)}" target="_blank" rel="noopener" class="ic" aria-label="在地圖開啟" title="在地圖開啟"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21.5s-6.8-5.9-6.8-11.6a6.8 6.8 0 0 1 13.6 0c0 5.7-6.8 11.6-6.8 11.6z"/><circle cx="12" cy="9.9" r="2.5"/></svg></a><a href="${dirQ(isUrl ? title : q)}" target="_blank" rel="noopener">導航路線</a>${menuUrl ? `<a href="${esc(menuUrl)}" target="_blank" rel="noopener">菜單</a>` : ""}${okLink ? `<a href="${esc(link)}" target="_blank" rel="noopener">參考連結</a>` : ""}</div>
         </div></div></li>`;
   }).join("");
   return `<nav class="days">${tabs}</nav>
@@ -729,7 +736,7 @@ function parseCSV(t){
 }
 if (SHEET_CSV){
   try {
-    fetch(SHEET_CSV).then(r => r.text()).then(t => {
+    fetch(SHEET_CSV + "&_=" + Date.now(), {cache: "no-store"}).then(r => r.text()).then(t => {
       const rows = parseCSV(t).slice(1).filter(r => r[0]);
       if (rows.length){ TRIP = rows; init(); }
     }).catch(() => {});
@@ -737,7 +744,7 @@ if (SHEET_CSV){
 }
 if (WISH_CSV){
   try {
-    fetch(WISH_CSV).then(r => r.text()).then(t => {
+    fetch(WISH_CSV + "&_=" + Date.now(), {cache: "no-store"}).then(r => r.text()).then(t => {
       const rows = parseCSV(t).slice(1).filter(r => r[0]);
       if (rows.length){ WISH = rows; render(); }
     }).catch(() => {});
