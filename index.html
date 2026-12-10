@@ -87,18 +87,15 @@ h1{margin:0;font-size:26px;letter-spacing:.02em}
 .stay a{flex:none;text-decoration:none;padding:6px 12px;border-radius:10px;background:var(--accsoft);color:var(--acc);font-weight:600;font-size:13px}
 #sky{position:fixed;inset:0;pointer-events:none;z-index:7;opacity:0;transition:opacity 1.2s ease}
 #sky::after{content:"";position:absolute;inset:0;opacity:0}
-#sky.sun{opacity:1;background:radial-gradient(110% 80% at 100% 0%,rgba(255,214,120,.5) 0%,rgba(255,226,150,.2) 30%,rgba(255,226,150,0) 62%)}
-#sky.sun::after{opacity:1;animation:rays 7s ease-in-out infinite;
- background:conic-gradient(from 180deg at 100% 0%,transparent 0deg,rgba(255,214,110,.34) 5deg,transparent 12deg,transparent 20deg,rgba(255,214,110,.26) 27deg,transparent 35deg,transparent 44deg,rgba(255,214,110,.2) 51deg,transparent 59deg,transparent 68deg,rgba(255,214,110,.16) 74deg,transparent 82deg,transparent 90deg);
- -webkit-mask-image:radial-gradient(120% 95% at 100% 0%,#000 0%,transparent 72%);mask-image:radial-gradient(120% 95% at 100% 0%,#000 0%,transparent 72%)}
+#sky.sun{opacity:1;--ray:255,214,110;background:radial-gradient(110% 80% at 100% 0%,rgba(255,214,120,.5) 0%,rgba(255,226,150,.2) 30%,rgba(255,226,150,0) 62%)}
+#sky.sun::after{opacity:1;inset:-50px;filter:blur(30px);animation:rays 7s ease-in-out infinite;
+ background:conic-gradient(from 180deg at 100% 0%,rgba(var(--ray),0.07) 0deg,rgba(var(--ray),0.2) 8deg,rgba(var(--ray),0.07) 18deg,rgba(var(--ray),0.07) 22deg,rgba(var(--ray),0.17) 31deg,rgba(var(--ray),0.07) 42deg,rgba(var(--ray),0.07) 46deg,rgba(var(--ray),0.14) 56deg,rgba(var(--ray),0.05) 68deg,rgba(var(--ray),0.05) 90deg,transparent 90deg);
+ -webkit-mask-image:radial-gradient(120% 95% at 100% 0%,transparent 0%,#000 26%,transparent 74%);mask-image:radial-gradient(120% 95% at 100% 0%,transparent 0%,#000 26%,transparent 74%)}
 @keyframes rays{0%,100%{opacity:.65}50%{opacity:1}}
 #sky.cloud{opacity:1;background:linear-gradient(rgba(40,55,80,.2),rgba(40,55,80,.09))}
-@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) #sky.sun{opacity:.9}:root:not([data-theme="light"]) #sky.cloud{background:linear-gradient(rgba(0,0,0,.28),rgba(0,0,0,.14))}}
-:root[data-theme="dark"] #sky.sun{opacity:.9}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) #sky.sun{opacity:1;--ray:255,228,160;background:radial-gradient(110% 80% at 100% 0%,rgba(255,226,150,.8) 0%,rgba(255,220,140,.36) 30%,rgba(255,220,140,0) 64%)}:root:not([data-theme="light"]) #sky.cloud{background:linear-gradient(rgba(0,0,0,.28),rgba(0,0,0,.14))}}
+:root[data-theme="dark"] #sky.sun{opacity:1;--ray:255,228,160;background:radial-gradient(110% 80% at 100% 0%,rgba(255,226,150,.8) 0%,rgba(255,220,140,.36) 30%,rgba(255,220,140,0) 64%)}
 :root[data-theme="dark"] #sky.cloud{background:linear-gradient(rgba(0,0,0,.28),rgba(0,0,0,.14))}
-/* 深色模式：把光線模糊暈開，不要一條一條 */
-@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) #sky.sun::after{inset:-40px;filter:blur(22px)}}
-:root[data-theme="dark"] #sky.sun::after{inset:-40px;filter:blur(22px)}
 @media (prefers-reduced-motion:reduce){#sky::after{animation:none}}
 .loc{display:flex;align-items:center;gap:8px;margin-top:6px;font-size:13px;color:var(--sub)}
 .loc button{font:inherit;flex:none;border:1px solid var(--line);background:var(--card);color:var(--acc);border-radius:999px;padding:4px 12px;cursor:pointer}
