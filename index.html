@@ -3,10 +3,6 @@
 <head>
 <meta charset="utf-8">
 <title>2027 東京行程</title>
-<link rel="manifest" href="manifest.json">
-<link rel="icon" href="icon-192.png">
-<link rel="apple-touch-icon" href="icon-192.png">
-<meta name="theme-color" content="#ffffff">
 <meta name="claude:search" content="手機優先的旅程行程表，日期分頁加時間軸，點行程展開地址、備註與 Google 地圖連結。內容為 2027 年 1 月東京與湯澤滑雪行程，另有想去清單。類似旅遊行程 app。">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <style>
@@ -50,14 +46,76 @@ h1{margin:0;font-size:26px;letter-spacing:.02em}
 .btns a{flex:1 1 40%;text-align:center;text-decoration:none;padding:8px;border-radius:10px;background:var(--accsoft);color:var(--acc);font-weight:600;font-size:14px}
 .empty{color:var(--sub);padding:24px 0;text-align:center}
 .wish{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:10px 12px;margin-bottom:8px;background:var(--card);border:1px solid var(--line);border-left:4px solid var(--k);border-radius:12px;text-decoration:none;color:var(--ink)}
+#fx{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:8}
+.wx{display:flex;gap:12px;align-items:center;margin-top:12px;padding:12px 14px;background:var(--card);border:1px solid var(--line);border-radius:14px;cursor:pointer;user-select:none}
+.wxi{font-size:34px;line-height:1}
+.wxt{font-weight:700}
+.wxs{font-size:13px;color:var(--sub)}
+.cd{margin-top:10px;padding:12px 14px;background:var(--accsoft);border-radius:14px;text-align:center}
+.cdl{font-size:13px;color:var(--acc);font-weight:600;margin-bottom:8px}
+.cdb{display:flex;justify-content:center;align-items:flex-end;gap:8px}
+.cdb small{font-size:15px;color:var(--sub);padding-bottom:12px;margin-right:6px}
+.cdtext{font-weight:700;color:var(--acc);padding:6px 0}
+.flip{position:relative;width:76px;height:64px;perspective:320px;font-variant-numeric:tabular-nums}
+.flip .h{position:absolute;left:0;right:0;height:50%;overflow:hidden;background:var(--card);color:var(--ink);backface-visibility:hidden}
+.flip .t{top:0;border-radius:10px 10px 0 0;transform-origin:50% 100%}
+.flip .b{bottom:0;border-radius:0 0 10px 10px;transform-origin:50% 0}
+.flip .n{position:absolute;left:0;right:0;height:64px;line-height:64px;text-align:center;font-size:40px;font-weight:700}
+.flip .t .n{top:0}.flip .b .n{bottom:0}
+.flip::after{content:"";position:absolute;left:0;right:0;top:50%;height:1px;background:var(--line);z-index:3}
+.flip .ft{z-index:2;animation:ft .3s ease-in forwards}
+.flip .fb{z-index:2;transform:rotateX(90deg);animation:fb .3s .3s ease-out forwards}
+@keyframes ft{to{transform:rotateX(-90deg)}}
+@keyframes fb{to{transform:rotateX(0)}}
+.fl{margin-top:10px;padding:12px 14px;background:var(--card);border:1px solid var(--line);border-radius:14px}
+.flh{font-size:13px;font-weight:600;color:var(--sub);margin-bottom:6px}
+.fr{padding:8px 0;border-top:1px dashed var(--line)}
+.flh+.fr{border-top:0}
+.frm{display:flex;align-items:center;gap:8px;font-size:13px;color:var(--sub)}
+.frm b{color:var(--c-交通);font-size:14px}
+.frb{display:flex;align-items:center;gap:10px;margin-top:4px}
+.frb>div{flex:none}.frb .tm{font-size:24px;font-weight:700;font-variant-numeric:tabular-nums;line-height:1.1}
+.frb .ap{font-size:13px;color:var(--sub)}
+.frb .ln{flex:1;height:2px;background:var(--line);position:relative;min-width:24px}
+.frb .ln::after{content:"✈";position:absolute;left:50%;top:-10px;transform:translateX(-50%);font-size:14px;background:var(--card);padding:0 4px;color:var(--c-交通)}
+.frb>div:last-child{text-align:right}
+.frna{font-size:14px;color:var(--sub);padding-top:4px}
+.stay{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:8px 0;border-top:1px dashed var(--line)}
+.flh+.stay{border-top:0}
+.stn{font-weight:600}
+.std{font-size:13px;color:var(--sub)}
+.stay a{flex:none;text-decoration:none;padding:6px 12px;border-radius:10px;background:var(--accsoft);color:var(--acc);font-weight:600;font-size:13px}
+#sky{position:fixed;inset:0;pointer-events:none;z-index:7;opacity:0;transition:opacity 1.2s ease}
+#sky::after{content:"";position:absolute;inset:0;opacity:0}
+#sky.sun{opacity:1;background:radial-gradient(110% 80% at 100% 0%,rgba(255,214,120,.5) 0%,rgba(255,226,150,.2) 30%,rgba(255,226,150,0) 62%)}
+#sky.sun::after{opacity:1;animation:rays 7s ease-in-out infinite;
+ background:conic-gradient(from 180deg at 100% 0%,transparent 0deg,rgba(255,214,110,.34) 5deg,transparent 12deg,transparent 20deg,rgba(255,214,110,.26) 27deg,transparent 35deg,transparent 44deg,rgba(255,214,110,.2) 51deg,transparent 59deg,transparent 68deg,rgba(255,214,110,.16) 74deg,transparent 82deg,transparent 90deg);
+ -webkit-mask-image:radial-gradient(120% 95% at 100% 0%,#000 0%,transparent 72%);mask-image:radial-gradient(120% 95% at 100% 0%,#000 0%,transparent 72%)}
+@keyframes rays{0%,100%{opacity:.65}50%{opacity:1}}
+#sky.cloud{opacity:1;background:linear-gradient(rgba(40,55,80,.2),rgba(40,55,80,.09))}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) #sky.sun{opacity:.9}:root:not([data-theme="light"]) #sky.cloud{background:linear-gradient(rgba(0,0,0,.28),rgba(0,0,0,.14))}}
+:root[data-theme="dark"] #sky.sun{opacity:.9}
+:root[data-theme="dark"] #sky.cloud{background:linear-gradient(rgba(0,0,0,.28),rgba(0,0,0,.14))}
+/* 深色模式：把光線模糊暈開，不要一條一條 */
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) #sky.sun::after{inset:-40px;filter:blur(22px)}}
+:root[data-theme="dark"] #sky.sun::after{inset:-40px;filter:blur(22px)}
+@media (prefers-reduced-motion:reduce){#sky::after{animation:none}}
+.loc{display:flex;align-items:center;gap:8px;margin-top:6px;font-size:13px;color:var(--sub)}
+.loc button{font:inherit;flex:none;border:1px solid var(--line);background:var(--card);color:var(--acc);border-radius:999px;padding:4px 12px;cursor:pointer}
 </style>
 </head>
 <body>
+<div id="sky" aria-hidden="true"></div>
+<canvas id="fx" aria-hidden="true"></canvas>
 <main>
 <header>
   <h1>2027 東京</h1>
   <div class="meta">1/16 – 1/23　東京市區與湯澤滑雪</div>
-  <span class="count" id="count"></span>
+  <section class="wx" id="wx" role="button" tabindex="0" aria-live="polite"><span class="wxi" id="wxi">🌤️</span><div><div class="wxt" id="wxt">天氣載入中…</div><div class="wxs" id="wxs">點一下可預覽天氣效果</div></div></section>
+  <div class="loc"><button id="locBtn" type="button">📍 使用目前位置</button><span id="locMsg" aria-live="polite"></span></div>
+  <section class="cd" id="cd"><div class="cdl" id="cdl"></div><div class="cdb" id="cdb"></div></section>
+  <section class="fl" id="fl" aria-label="航班"></section>
+  <section class="fl" id="stay" aria-label="住宿"></section>
   <div class="seg"><button id="tabTrip" aria-pressed="true">行程</button><button id="tabWish" aria-pressed="false">想去清單</button></div>
 </header>
 <div id="view"></div>
@@ -109,6 +167,7 @@ const WISH_CSV = "https://docs.google.com/spreadsheets/d/e/2PACX-1vRsTFeW_Tp1KRQ
 
 const COLORS = {交通:"var(--c-交通)",景點:"var(--c-景點)",美食:"var(--c-美食)",住宿:"var(--c-住宿)",滑雪:"var(--c-滑雪)",購物:"var(--c-購物)"};
 const WEEK = ["日","一","二","三","四","五","六"];
+const todayJP = () => new Date().toLocaleDateString("sv-SE", {timeZone: "Asia/Tokyo"});   // 旅程日期以日本時間為準
 const pad = t => String(t).trim().padStart(5, "0");
 const $ = id => document.getElementById(id);
 const esc = s => String(s).replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
@@ -119,8 +178,10 @@ let dates = [], cur = 0, tab = "trip";
 
 function init(){
   dates = [...new Set(TRIP.map(r => r[0]))].sort();
-  const days = Math.ceil((new Date(dates[0] + "T00:00:00") - new Date()) / 864e5);
-  $("count").textContent = days > 0 ? "出發倒數 " + days + " 天" : "旅程進行中";
+  if (!window._jumped){ window._jumped = true; const i = dates.indexOf(todayJP()); if (i >= 0) cur = i; }   // 只在第一次載入跳到今天，之後尊重旅伴自己的選擇
+  $("stay").innerHTML = stayHTML();
+  tickCD();
+  if (!window._cd) window._cd = setInterval(tickCD, 30000);
   render();
 }
 
@@ -128,12 +189,14 @@ function render(){
   $("tabTrip").setAttribute("aria-pressed", tab === "trip");
   $("tabWish").setAttribute("aria-pressed", tab === "wish");
   $("view").innerHTML = tab === "trip" ? tripHTML() : wishHTML();
+  const nav = document.querySelector(".days"), b = nav && nav.children[cur];
+  if (b) nav.scrollLeft = b.offsetLeft - nav.clientWidth / 2 + b.offsetWidth / 2;
 }
 
 function tripHTML(){
   const tabs = dates.map((d, i) => {
     const dt = new Date(d + "T00:00:00");
-    return `<button class="day" data-i="${i}" aria-pressed="${i === cur}"><b>${dt.getMonth()+1}/${dt.getDate()}</b><small>${WEEK[dt.getDay()]}</small></button>`;
+    return `<button class="day" data-i="${i}" aria-pressed="${i === cur}"><b>${dt.getMonth()+1}/${dt.getDate()}</b><small>${d === todayJP() ? "今天" : WEEK[dt.getDay()]}</small></button>`;
   }).join("");
   const dt = new Date(dates[cur] + "T00:00:00");
   const rows = TRIP.filter(r => r[0] === dates[cur]).sort((a, b) => pad(a[1]).localeCompare(pad(b[1])));
@@ -172,6 +235,215 @@ $("view").addEventListener("keydown", e => { if (e.key === "Enter" && e.target.c
 $("tabTrip").onclick = () => { tab = "trip"; render(); };
 $("tabWish").onclick = () => { tab = "wish"; render(); };
 
+// ===== 翻牌倒數 =====
+const REDUCE = matchMedia("(prefers-reduced-motion: reduce)").matches;
+const half = (c, v) => `<div class="h ${c}"><span class="n">${v}</span></div>`;
+function mkFlip(){ const e = document.createElement("div"); e.className = "flip"; e.dataset.v = ""; return e; }
+// 翻牌原理：上半（新）＋下半（舊）靜止，疊兩片會轉動的葉片：舊的上半往下翻，新的下半接著翻下來
+function setFlip(el, v){
+  const o = el.dataset.v; if (o === v) return; el.dataset.v = v;
+  if (o === "" || REDUCE){ el.innerHTML = half("t", v) + half("b", v); return; }
+  el.innerHTML = half("t", v) + half("b", o) + half("t ft", o) + half("b fb", v);
+  clearTimeout(el._t);
+  el._t = setTimeout(() => { el.innerHTML = half("t", v) + half("b", v); }, 650);
+}
+function startTime(){
+  const d = dates[0], ts = TRIP.filter(r => r[0] === d).map(r => pad(r[1])).sort();
+  return new Date(d + "T" + (ts[0] || "00:00") + ":00+08:00");   // 以台灣時間的起飛時刻為準
+}
+let cdEls = null;
+function tickCD(){
+  const ms = startTime() - new Date();
+  if (isNaN(ms)) return;
+  const L = $("cdl"), B = $("cdb");
+  if (ms <= 0){
+    const t = todayJP(), n = Math.round((new Date(t + "T00:00:00") - new Date(dates[0] + "T00:00:00")) / 864e5) + 1;   // 與日期列的「Day N」一致
+    cdEls = null; L.textContent = "";
+    B.innerHTML = `<span class="cdtext">${t <= dates[dates.length - 1] ? "旅程進行中・第 " + n + " 天" : "旅程已結束"}</span>`;
+    return;
+  }
+  if (!cdEls){
+    L.textContent = "距離起飛還有"; B.innerHTML = "";
+    cdEls = [mkFlip(), mkFlip()];
+    const u = t => Object.assign(document.createElement("small"), {textContent: t});
+    B.append(cdEls[0], u("天"), cdEls[1], u("時"));
+    cdEls.forEach(e => setFlip(e, "00"));
+  }
+  const d = String(Math.floor(ms / 864e5)).padStart(2, "0"), h = String(Math.floor(ms / 36e5) % 24).padStart(2, "0");
+  setFlip(cdEls[0], d); setFlip(cdEls[1], h);
+}
+
+// ===== 航班卡片 =====
+// 資料直接寫在這裡（航班很少變動）。填好回程後，把 dep / arr 改成 ["時間","機場"] 即可
+const FLIGHTS = [
+  {dir: "去程", date: "2027-01-16", no: "Peach MM626", dep: ["10:40", "桃園"], arr: ["14:55", "成田"]},
+  {dir: "回程", date: "2027-01-23", no: "", dep: null, arr: null}
+];
+function flightsHTML(){
+  return `<div class="flh">航班（皆為當地時間）</div>` + FLIGHTS.map(f => {
+    const dt = new Date(f.date + "T00:00:00");
+    const head = `<div class="frm"><b>${esc(f.dir)}</b><span>${dt.getMonth()+1}/${dt.getDate()}（${WEEK[dt.getDay()]}）</span>${f.no ? `<span>${esc(f.no)}</span>` : ""}</div>`;
+    if (!f.dep || !f.arr) return `<div class="fr">${head}<div class="frna">班次與時間尚未填寫</div></div>`;
+    return `<div class="fr">${head}<div class="frb">
+      <div><div class="tm">${esc(f.dep[0])}</div><div class="ap">${esc(f.dep[1])}</div></div>
+      <div class="ln"></div>
+      <div><div class="tm">${esc(f.arr[0])}</div><div class="ap">${esc(f.arr[1])}</div></div></div></div>`;
+  }).join("");
+}
+$("fl").innerHTML = flightsHTML();
+
+// ===== 住宿卡片：自動從「行程」裡分類為「住宿」的列產生，不用另外維護 =====
+function stayHTML(){
+  const st = TRIP.filter(r => r[3] === "住宿").sort((a, b) => (a[0] + pad(a[1])).localeCompare(b[0] + pad(b[1])));
+  if (!st.length) return "";
+  const last = dates[dates.length - 1];
+  return `<div class="flh">住宿</div>` + st.map((r, i) => {
+    const [d, t, title, , addr] = r, url = /^https?:\/\//.test(addr || "");
+    let name = String(title).replace(/^check\s*-?\s*in\s*/i, "").trim();
+    if (!name || name === "住宿") name = url ? "住宿" : (addr || "住宿");
+    const out = i + 1 < st.length ? st[i + 1][0] : last;
+    const n = Math.round((new Date(out + "T00:00:00") - new Date(d + "T00:00:00")) / 864e5);
+    const f = x => { const o = new Date(x + "T00:00:00"); return (o.getMonth() + 1) + "/" + o.getDate(); };
+    const q = url ? addr : mapQ(addr || name);
+    return `<div class="stay"><div><div class="stn">${esc(name)}</div><div class="std">${f(d)} ${pad(t)} 入住 → ${f(out)}${n > 0 ? "（" + n + " 晚）" : ""}</div></div><a href="${esc(q)}" target="_blank" rel="noopener">地圖</a></div>`;
+  }).join("");
+}
+
+// ===== 天氣特效（canvas 疊在畫面最上層，pointer-events:none 所以完全不影響點擊）=====
+const cv = $("fx"), cx = cv.getContext("2d");
+let fk = "none", P = [], raf = 0, W = 0, H = 0;
+const isDark = () => { const t = document.documentElement.dataset.theme; return t ? t === "dark" : matchMedia("(prefers-color-scheme: dark)").matches; };
+function fit(){ const r = Math.min(devicePixelRatio || 1, 2); W = innerWidth; H = innerHeight; cv.width = W * r; cv.height = H * r; cx.setTransform(r, 0, 0, r, 0, 0); }
+function mk(k, rand){
+  const x = Math.random() * W, y = rand ? Math.random() * H : -20;
+  return k === "rain" ? {x, y, l: 10 + Math.random() * 12, v: 9 + Math.random() * 6}
+                      : {x, y, r: 1 + Math.random() * 2, v: .7 + Math.random(), ph: Math.random() * 6.28};
+}
+function setFx(k){
+  if (k === fk) return; fk = k; cancelAnimationFrame(raf); cx.clearRect(0, 0, W, H); P = [];
+  if (REDUCE || (k !== "rain" && k !== "snow")) return;
+  fit();
+  const n = Math.max(30, Math.min(k === "rain" ? 80 : 60, Math.round(W * H / 16000)));   // 數量保持很少，省電
+  for (let i = 0; i < n; i++) P.push(mk(k, true));
+  loop();
+}
+function loop(){
+  cx.clearRect(0, 0, W, H);
+  const d = isDark();
+  if (fk === "rain"){
+    cx.strokeStyle = d ? "rgba(170,205,240,.45)" : "rgba(47,111,159,.4)"; cx.lineWidth = 1; cx.beginPath();
+    for (const p of P){
+      cx.moveTo(p.x, p.y); cx.lineTo(p.x - p.l * .18, p.y + p.l);
+      p.y += p.v; p.x -= p.v * .18;
+      if (p.y > H){ p.y = -p.l; p.x = Math.random() * (W + 40); }
+    }
+    cx.stroke();
+  } else {
+    cx.fillStyle = d ? "rgba(255,255,255,.75)" : "rgba(110,150,190,.6)";
+    for (const p of P){
+      cx.beginPath(); cx.arc(p.x, p.y, p.r, 0, 6.283); cx.fill();
+      p.ph += .02; p.x += Math.sin(p.ph) * .4; p.y += p.v;
+      if (p.y > H + 5){ p.y = -5; p.x = Math.random() * W; }
+    }
+  }
+  raf = requestAnimationFrame(loop);
+}
+addEventListener("resize", () => { if (P.length) fit(); });
+
+// ===== 天氣資料（Open-Meteo，免金鑰）=====
+const LOCS = {tokyo: {n: "東京", lat: 35.68, lon: 139.76}, yuzawa: {n: "湯澤", lat: 36.93, lon: 138.81}};
+function wxLoc(){   // 1/19–1/22 住湯澤，其餘顯示東京
+  const d = new Date().toLocaleDateString("sv-SE", {timeZone: "Asia/Tokyo"});
+  return d >= "2027-01-19" && d <= "2027-01-22" ? LOCS.yuzawa : LOCS.tokyo;
+}
+function wxInfo(c){   // WMO 天氣代碼 → [特效種類, 圖示, 文字]
+  if (c === 0) return ["clear", "☀️", "晴"];
+  if (c <= 2) return ["cloud", "⛅", "多雲"];
+  if (c === 3) return ["cloud", "☁️", "陰"];
+  if (c === 45 || c === 48) return ["cloud", "🌫️", "霧"];
+  if (c <= 57) return ["rain", "🌦️", "毛毛雨"];
+  if (c <= 67) return ["rain", "🌧️", "雨"];
+  if (c <= 77) return ["snow", "❄️", "雪"];
+  if (c <= 82) return ["rain", "🌧️", "陣雨"];
+  if (c <= 86) return ["snow", "🌨️", "陣雪"];
+  return ["rain", "⛈️", "雷雨"];
+}
+const PREV = [null, ["clear", "☀️", "晴天"], ["cloud", "☁️", "陰天"], ["rain", "🌧️", "下雨"], ["snow", "❄️", "下雪"]];
+let WX = null, prev = 0, MODE = "trip", GEO = null;   // MODE: trip＝依行程城市；gps＝依手機目前位置
+try { if (localStorage.getItem("wxmode") === "gps") MODE = "gps"; } catch (e) {}
+const saveMode = () => { try { localStorage.setItem("wxmode", MODE); } catch (e) {} };
+const km = (a, b) => { const r = x => x * Math.PI / 180, h = Math.sin(r(b.lat - a.lat) / 2) ** 2 + Math.cos(r(a.lat)) * Math.cos(r(b.lat)) * Math.sin(r(b.lon - a.lon) / 2) ** 2; return 12742 * Math.asin(Math.sqrt(h)); };
+const gpsName = g => { const c = Object.values(LOCS).find(l => km(l, g) < 60); return c ? c.n : "目前位置"; };
+let GN = null;   // 只放在記憶體：上次查到地名的位置，移動不到 2 公里就不重查
+async function placeName(g){
+  if (GN && km(GN, g) < 2) return GN.name;
+  try {
+    const c = new AbortController(), t = setTimeout(() => c.abort(), 6000), r2 = x => (Math.round(x * 100) / 100).toFixed(2);   // 座標只取到小數 2 位（約 1 公里）
+    const r = await fetch(`https://nominatim.openstreetmap.org/reverse?format=jsonv2&zoom=14&addressdetails=1&accept-language=zh-TW&lat=${r2(g.lat)}&lon=${r2(g.lon)}`, {signal: c.signal});
+    clearTimeout(t);
+    const a = (await r.json()).address || {};
+    const big = a.city || a.town || a.village || a.county || a.state || "";
+    const sub = a.city_district || a.suburb || a.quarter || a.neighbourhood || "";
+    const name = [big, sub && sub !== big ? sub : ""].filter(Boolean).join(" ");
+    if (name){ GN = {lat: g.lat, lon: g.lon, name}; return name; }
+  } catch (e) {}
+  return gpsName(g);   // 查不到時退回：附近有行程城市就用城市名，否則「目前位置」
+}
+function getPos(){
+  return new Promise((ok, no) => {
+    if (!navigator.geolocation) return no({code: 0});
+    navigator.geolocation.getCurrentPosition(p => ok({lat: p.coords.latitude, lon: p.coords.longitude}), no, {timeout: 10000, maximumAge: 600000});
+  });
+}
+function locUI(msg){
+  $("locBtn").textContent = MODE === "gps" ? "改用行程城市" : "📍 使用目前位置";
+  $("locMsg").textContent = msg || (MODE === "gps" ? "天氣依你目前位置" : "天氣依行程城市（" + wxLoc().n + "）");
+}
+// 天空效果：晴天右上角陽光、陰天整體變暗（pointer-events:none，不影響操作）
+function setSky(k){ $("sky").className = k === "clear" ? "sun" : k === "cloud" ? "cloud" : ""; }
+
+function showWX(){
+  const p = PREV[prev];
+  if (p){ $("wxi").textContent = p[1]; $("wxt").textContent = "預覽：" + p[2]; $("wxs").textContent = "再點一下換下一種，點完會回到實際天氣"; setFx(p[0]); setSky(p[0]); return; }
+  if (!WX){ $("wxi").textContent = "🌤️"; $("wxt").textContent = "天氣暫時無法取得"; $("wxs").textContent = "點一下可預覽天氣效果"; setFx("none"); setSky("none"); return; }
+  const [k, ic, tx] = wxInfo(WX.code), night = WX.day === 0;
+  $("wxi").textContent = k === "clear" && night ? "🌙" : ic;
+  $("wxt").textContent = WX.loc + (WX.gps ? "" : "今天") + "・" + tx;
+  $("wxs").textContent = `現在 ${WX.now}°　${WX.lo}°～${WX.hi}°　降雨機率 ${WX.pop}%`;
+  setFx(k); setSky(k === "clear" && night ? "none" : k);   // 晴朗的夜晚不顯示陽光
+}
+async function loadWX(){
+  let L = wxLoc(), gps = false, namep = null;
+  if (MODE === "gps"){
+    try { GEO = await getPos(); } catch (e) { if (!GEO) locUI("無法取得位置，暫用行程城市"); }
+    if (GEO){ L = {n: "", lat: GEO.lat, lon: GEO.lon}; gps = true; namep = placeName(GEO); }   // 地名查詢與天氣查詢同時進行
+  }
+  const key = "wx_" + (gps ? "gps" : "trip");   // 只快取天氣結果，不儲存座標
+  try {
+    const c = new AbortController(), t = setTimeout(() => c.abort(), 7000);
+    const r = await fetch(`https://api.open-meteo.com/v1/forecast?latitude=${L.lat.toFixed(2)}&longitude=${L.lon.toFixed(2)}&current=temperature_2m,weather_code,is_day&daily=temperature_2m_max,temperature_2m_min,precipitation_probability_max&timezone=auto&forecast_days=1`, {signal: c.signal});
+    clearTimeout(t);
+    const j = await r.json();
+    WX = {loc: gps ? await namep : L.n, gps, day: j.current.is_day, code: j.current.weather_code, now: Math.round(j.current.temperature_2m),
+          hi: Math.round(j.daily.temperature_2m_max[0]), lo: Math.round(j.daily.temperature_2m_min[0]),
+          pop: j.daily.precipitation_probability_max[0] ?? 0};
+    try { localStorage.setItem(key, JSON.stringify(WX)); } catch (e) {}
+  } catch (e) {
+    try { WX = JSON.parse(localStorage.getItem(key)); } catch (_) { WX = null; }   // 沒網路時用上次的天氣
+  }
+  showWX();
+}
+$("locBtn").addEventListener("click", async () => {
+  if (MODE === "gps"){ MODE = "trip"; saveMode(); locUI(); loadWX(); return; }
+  $("locMsg").textContent = "定位中…";
+  try { GEO = await getPos(); }
+  catch (e) { locUI(e && e.code === 1 ? "位置權限被拒絕，請在瀏覽器設定中允許" : "無法取得位置"); return; }
+  MODE = "gps"; saveMode(); locUI(); loadWX();
+});
+locUI();
+$("wx").addEventListener("click", () => { prev = (prev + 1) % PREV.length; showWX(); });
+$("wx").addEventListener("keydown", e => { if (e.key === "Enter") e.target.click(); });
+
 // ===== 從試算表 CSV 讀取（SHEET_CSV 有填才執行）=====
 function parseCSV(t){
   const out = []; let row = [], f = "", q = false;
@@ -203,6 +475,8 @@ if (WISH_CSV){
   } catch (e) {}
 }
 init();
+loadWX();
+setInterval(loadWX, 30 * 60 * 1000);
 </script>
 </body>
 </html>
