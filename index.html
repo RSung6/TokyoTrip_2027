@@ -215,7 +215,7 @@ body:not([data-tab="trip"]) #fl,body:not([data-tab="trip"]) #stay{display:none}
 </header>
 <div id="view"></div>
 <div id="viewer" hidden><div class="bar"><button id="vClose">關閉</button><div class="r"><button id="vName">改名</button><button id="vDel">刪除</button></div></div><div class="body" id="vBody"></div><div class="ttl" id="vTtl"></div></div>
-<footer style="margin-top:28px;font-size:10px;letter-spacing:.1em;color:var(--sub);text-align:center">版本 r19　12/10 17:50</footer>
+<footer style="margin-top:28px;font-size:10px;letter-spacing:.1em;color:var(--sub);text-align:center">版本 r20　12/11 16:40</footer>
 </main>
 <script>
 // ===== 資料：每筆 = [日期, 時間, 標題, 分類, 地址或地圖連結, 備註, 狀態, 參考連結(選填), 菜單連結(選填，美食用)] =====
@@ -333,7 +333,22 @@ function wishHTML(){
 // ===== 事件：用「事件委派」，只在容器上監聽一次 =====
 $("view").addEventListener("click", e => {
   const d = e.target.closest(".day");
-  if (d){ cur = +d.dataset.i; render(); return; }
+  if (d){
+    const ni = +d.dataset.i; if (ni === cur) return;
+    const dir = ni > cur ? 1 : -1, oldNav = document.querySelector(".days"), prev = oldNav ? oldNav.scrollLeft : 0;
+    const swap = () => {
+      cur = ni; render();
+      const nav = document.querySelector(".days");
+      if (nav){ const target = nav.scrollLeft; nav.scrollLeft = prev; nav.scrollTo({left: target, behavior: calm() ? "auto" : "smooth"}); }   // 日期列順順地捲到置中，不要瞬間跳
+      if (calm()) return;
+      document.querySelectorAll("#view .dayhead,#view .tl").forEach((e, k) => e.animate([{opacity: 0, transform: `translateX(${dir * 24}px)`}, {opacity: 1, transform: "none"}], {duration: 280, delay: k * 40, easing: "cubic-bezier(.22,.61,.36,1)", fill: "backwards"}));
+    };
+    const olds = [...document.querySelectorAll("#view .dayhead,#view .tl")];
+    if (calm() || !olds.length || !olds[0].animate){ swap(); return; }
+    const outs = olds.map(e => e.animate([{opacity: 1, transform: "none"}, {opacity: 0, transform: `translateX(${-dir * 16}px)`}], {duration: 110, easing: "ease-in", fill: "forwards"}));
+    Promise.all(outs.map(o => o.finished)).then(() => { outs.forEach(o => o.cancel()); swap(); }, () => { outs.forEach(o => o.cancel()); swap(); });
+    return;
+  }
   const c = e.target.closest(".card");
   if (c && !e.target.closest("a")){ c.classList.toggle("open"); c.setAttribute("aria-expanded", c.classList.contains("open")); }
 });
