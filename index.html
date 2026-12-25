@@ -432,7 +432,7 @@ function flightsHTML(){
     if (!f.dep || !f.arr) return `<div class="tk"><div class="tkm">${head}<div class="tkna">班次與時間尚未填寫</div></div>${stub}</div>`;
     const c = x => esc(IATA[x[1]] || x[1]);
     return `<div class="tk"><div class="tkm">${head}<div class="tkr">
-      <div><div class="tkc">${c(f.dep)}</div><div class="tkt">${esc(f.dep[1])}　${esc(f.dep[0])}</div></div>
+      <div><div class="tkc">${c(f.dep)}</div><div class="tkt">${esc(f.dep[1])}　${esc(f.dep[2])} ${esc(f.dep[0])}</div></div>
       <svg viewBox="0 0 36 10" fill="none" stroke="currentColor" stroke-width="1" aria-hidden="true"><path d="M0 5h33M29 1l4 4-4 4"/></svg>
       <div><div class="tkc">${c(f.arr)}</div><div class="tkt">${esc(f.arr[1])}　${esc(f.arr[0])}</div></div></div></div>${stub}</div>`;
   }).join("");
