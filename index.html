@@ -434,7 +434,7 @@ function flightsHTML(){
     return `<div class="tk"><div class="tkm">${head}<div class="tkr">
       <div><div class="tkc">${c(f.dep)}</div><div class="tkt">${esc(f.dep[1])}${f.depT ? " " + esc(f.depT) : ""} ${esc(f.dep[0])}</div></div>
       <svg viewBox="0 0 36 10" fill="none" stroke="currentColor" stroke-width="1" aria-hidden="true"><path d="M0 5h33M29 1l4 4-4 4"/></svg>
-      <div><div class="tkc">${c(f.arr)}</div><div class="tkt">${esc(f.arr[1])}${f.arrT ? " " + esc(f.arrT) : ""}　${esc(f.arr[0])}</div></div></div></div>${stub}</div>`;
+      <div><div class="tkc">${c(f.arr)}</div><div class="tkt">${esc(f.arr[1])}${f.arrT ? " " + esc(f.arrT) : ""} ${esc(f.arr[0])}</div></div></div></div>${stub}</div>`;
   }).join("");
 }
 $("fl").innerHTML = flightsHTML();
