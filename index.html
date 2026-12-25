@@ -420,8 +420,8 @@ function tickCD(){
 // ===== 航班卡片 =====
 // 資料直接寫在這裡（航班很少變動）。填好回程後，把 dep / arr 改成 ["時間","機場"] 即可
 const FLIGHTS = [
-  {dir: "去程", date: "2027-01-16", no: "Peach MM626", dep: ["10:40", "桃園", "T1"], arr: ["14:55", "成田", "T1"]},
-  {dir: "回程", date: "2027-01-23", no: "Jetstar GK015", dep: ["12:30", "成田", "T3"], arr: ["15:45", "桃園", "T1"]}
+  {dir: "去程", date: "2027-01-16", no: "Peach MM626", dep: ["10:40", "桃園"], arr: ["14:55", "成田"], deptT: "T1", arrT: "T1"},
+  {dir: "回程", date: "2027-01-23", no: "Jetstar GK015", dep: ["12:30", "成田"], arr: ["15:45", "桃園"], deptT: "T3", arrT: "T1"}
 ];
 const IATA = {桃園: "TPE", 松山: "TSA", 高雄: "KHH", 成田: "NRT", 羽田: "HND", 關西: "KIX", 中部: "NGO", 福岡: "FUK"};
 function flightsHTML(){
@@ -432,9 +432,9 @@ function flightsHTML(){
     if (!f.dep || !f.arr) return `<div class="tk"><div class="tkm">${head}<div class="tkna">班次與時間尚未填寫</div></div>${stub}</div>`;
     const c = x => esc(IATA[x[1]] || x[1]);
     return `<div class="tk"><div class="tkm">${head}<div class="tkr">
-      <div><div class="tkc">${c(f.dep)}</div><div class="tkt">${esc(f.dep[1])}　${esc(f.dep[2])} ${esc(f.dep[0])}</div></div>
+      <div><div class="tkc">${c(f.dep)}</div><div class="tkt">${esc(f.dep[1])}${f.depT ? " " + esc(f.depT) : ""} ${esc(f.dep[0])}</div></div>
       <svg viewBox="0 0 36 10" fill="none" stroke="currentColor" stroke-width="1" aria-hidden="true"><path d="M0 5h33M29 1l4 4-4 4"/></svg>
-      <div><div class="tkc">${c(f.arr)}</div><div class="tkt">${esc(f.arr[1])}　${esc(f.arr[0])}</div></div></div></div>${stub}</div>`;
+      <div><div class="tkc">${c(f.arr)}</div><div class="tkt">${esc(f.arr[1])}${f.arrT ? " " + esc(f.arrT) : ""}　${esc(f.arr[0])}</div></div></div></div>${stub}</div>`;
   }).join("");
 }
 $("fl").innerHTML = flightsHTML();
